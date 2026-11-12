@@ -46,12 +46,23 @@ from .upstream import load_upstream
 
 ARMS: tuple[str, ...] = ("hyper", "reified", *NATIVE_ARMS)
 DATASET = "wd50k_100"
+# charter-second-dataset-v1: StarE settings per dataset, as in third_party/StarE/README.md. The default
+# overrides nothing, so a run without --dataset is configured exactly as before.
+DATASET_SETTINGS: dict[str, dict[str, Any]] = {
+    "wd50k_100": {},
+    "wd50k_66": {},
+    "wd50k_33": {},
+    "wd50k": {},
+    "jf17k": {"CLEANED_DATASET": True},  # data/clean/jf17k; the original split leaks test triples into train
+    "wikipeople": {"CLEANED_DATASET": False, "MAX_QPAIRS": 7},  # no cleaned copy upstream
+}
 CORRUPTION_POSITIONS = [0, 2]  # upstream default: subject and object only
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--arm", choices=ARMS, required=True)
+    parser.add_argument("--dataset", choices=sorted(DATASET_SETTINGS), default=DATASET)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--epochs", type=int, required=True, help="total epochs for this run (resume continues to it)")
     parser.add_argument("--eval-every", type=int, default=10)
@@ -95,7 +106,8 @@ def prepare(args: argparse.Namespace) -> dict[str, Any]:
     up = load_upstream()
     seed_everything(args.seed)
     config = up.default_config()
-    config["DATASET"] = DATASET
+    config["DATASET"] = args.dataset
+    config.update(DATASET_SETTINGS[args.dataset])
     config["USE_TEST"] = bool(args.use_test)
     config["EPOCHS"] = int(args.epochs)
     config["EVAL_EVERY"] = int(args.eval_every)

@@ -8,10 +8,12 @@ permutation test, and Cohen's d_z. Methods were frozen in the charter before thi
 Values come straight from each factor's judgment.json `per_seed`, i.e. exactly what was judged.
 
     uv run --frozen python .harness/scripts/paper1_statistics.py
+    uv run --frozen python .harness/scripts/paper1_statistics.py --src outputs/rerun/hnn_ontology_encoder_v2 --out outputs/rerun/hnn_ontology_paper1_stats
 """
 
 from __future__ import annotations
 
+import argparse
 import itertools
 import json
 import math
@@ -33,7 +35,7 @@ def sign_flip_p(diffs: list[float]) -> float:
     """Exact two-sided sign-flip permutation p on the mean paired difference."""
     observed = abs(st.fmean(diffs))
     flips = list(itertools.product((1, -1), repeat=len(diffs)))
-    extreme = sum(abs(st.fmean([s * d for s, d in zip(signs, diffs)])) >= observed - 1e-12
+    extreme = sum(abs(st.fmean([s * d for s, d in zip(signs, diffs, strict=False)])) >= observed - 1e-12
                   for signs in flips)
     return extreme / len(flips)
 
@@ -64,7 +66,13 @@ def paired(diffs: list[float]) -> dict:
             "wins": sum(d > 0 for d in diffs)}
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    global SRC, OUT
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--src", default=str(SRC), help="Study 1 tree (default: the stored runs)")
+    parser.add_argument("--out", default=str(OUT), help="where stats.json and stats.md go")
+    args = parser.parse_args(argv)
+    SRC, OUT = Path(args.src), Path(args.out)
     rows = []
     for factor in FACTORS:
         judgment = json.loads((SRC / factor / "judgment.json").read_text(encoding="utf-8"))
@@ -74,7 +82,7 @@ def main() -> int:
             rows.append({"factor": factor, "metric": metric, "proposal": judgment["proposal"],
                          "control": judgment["control"], "seeds": [r["seed"] for r in per_seed],
                          "diffs": diffs, **paired(diffs)})
-    for row, adj in zip(rows, holm([r["p_t"] for r in rows])):
+    for row, adj in zip(rows, holm([r["p_t"] for r in rows]), strict=False):
         row["p_t_holm"] = adj
         row["significant_holm"] = adj < ALPHA
     n_sig = sum(r["significant_holm"] for r in rows)

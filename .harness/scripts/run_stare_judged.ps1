@@ -22,6 +22,9 @@
 #
 # -Module picks the runner (charter-hahe-same-harness-v1 §3): the default StarE bridge, or
 #   -Module src.ontology.hahe_bridge.runner -Arms hahe -Epochs 300 -OutRoot outputs\hahe_same_harness_v1\judged
+# -Dataset (charter-second-dataset-v1 §9) is passed as --dataset only when it is not the default wd50k_100,
+# so earlier commands run exactly as before, e.g.
+#   -Dataset jf17k -Arms hyper,reified,native_hyper,native_reified,native_prune -OutRoot outputs\second_dataset_v1\judged_jf17k
 param(
   [string]$Seeds = '1,2,3,4,5',
   [string]$Arms = 'hyper,reified',
@@ -35,7 +38,8 @@ param(
   [int]$MaxClockMHz = 1450,
   [switch]$SkipGpuGuard,
   [switch]$Detach,
-  [string]$Module = 'src.ontology.stare_bridge.runner'
+  [string]$Module = 'src.ontology.stare_bridge.runner',
+  [string]$Dataset = 'wd50k_100'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -49,7 +53,7 @@ if ($Detach) {
   $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath,
     '-Seeds', $Seeds, '-Arms', $Arms, '-Epochs', "$Epochs", '-EvalEvery', "$EvalEvery",
     '-Chunk', "$Chunk", '-StepSleepMs', "$StepSleepMs", '-Device', $Device, '-OutRoot', $OutRoot,
-    '-MaxPowerW', "$MaxPowerW", '-MaxClockMHz', "$MaxClockMHz", '-Module', $Module)
+    '-MaxPowerW', "$MaxPowerW", '-MaxClockMHz', "$MaxClockMHz", '-Module', $Module, '-Dataset', $Dataset)
   if ($SkipGpuGuard) { $argList += '-SkipGpuGuard' }
   # Created through WMI, not Start-Process, so the driver is not a child of the calling app: on
   # 2026-10-28 08:41 a Claude desktop auto-update restart took a Start-Process driver and its run down.
@@ -108,7 +112,7 @@ function WaitForPowerCap {
   }
 }
 
-Log "driver start module=$Module seeds=$Seeds arms=$Arms epochs=$Epochs eval_every=$EvalEvery chunk=$Chunk step_sleep_ms=$StepSleepMs device=$Device max_power_w=$MaxPowerW max_clock_mhz=$MaxClockMHz guard=$(-not $SkipGpuGuard)"
+Log "driver start module=$Module dataset=$Dataset seeds=$Seeds arms=$Arms epochs=$Epochs eval_every=$EvalEvery chunk=$Chunk step_sleep_ms=$StepSleepMs device=$Device max_power_w=$MaxPowerW max_clock_mhz=$MaxClockMHz guard=$(-not $SkipGpuGuard)"
 foreach ($seed in ($Seeds -split ',')) {
   foreach ($arm in ($Arms -split ',')) {
     $seed = $seed.Trim(); $arm = $arm.Trim()
@@ -123,6 +127,7 @@ foreach ($seed in ($Seeds -split ',')) {
       '--epochs', "$Epochs", '--eval-every', "$EvalEvery", '--chunk', "$Chunk", '--device', $Device,
       '--out', $dir, '--use-test', '--resume')
     if ($StepSleepMs -gt 0) { $args += @('--step-sleep-ms', "$StepSleepMs") }
+    if ($Dataset -ne 'wd50k_100') { $args += @('--dataset', $Dataset) }
     if (Test-Path $lock) {
       $info = Get-Content $lock -Raw | ConvertFrom-Json
       $alive = $null -ne (Get-Process -Id ([int]$info.pid) -ErrorAction SilentlyContinue)

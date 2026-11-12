@@ -23,6 +23,10 @@ verified.
 The last row compares models, not representations: our encoder is a vehicle for a controlled comparison, not a
 competitive model.
 
+A second dataset (JF17K, leakage-cleaned split) is planned for the revision with the same five StarE-pipeline arms
+and the same rule (`docs/charter-second-dataset-v1.md` §9). It is not in the manuscript and no result is stored
+here yet; [Rerun everything on another machine](#rerun-everything-on-another-machine) runs it.
+
 ## Repository layout
 
 Paths are the ones of the research repository the runs came from, so every script runs unchanged.
@@ -34,7 +38,7 @@ Paths are the ones of the research repository the runs came from, so every scrip
 | `src/ontology/hahe_bridge/` | HAHE comparison: feeds HAHE's unmodified code the rows, queries, candidates and scoring of Studies 2–3 |
 | `third_party/*.lock.json` | Pinned commits and file hashes of StarE and HAHE (their code is fetched, not redistributed) |
 | `.harness/scripts/` | Fetching, the Windows run driver, the judge, the claim and number checks, statistics, figures, manuscript build |
-| `tests/` | Contract tests (65) for the encoder, the StarE and HAHE bridges and the judge |
+| `tests/` | Contract tests (82) for the encoder, the StarE and HAHE bridges, the judge and the rerun driver |
 | `outputs/` | Run artifacts: per-epoch metrics, per-run summaries and configurations, judgment files, statistics, figures |
 | `docs/` | Plans ("charters") and result reports for each study, in Korean |
 | `papers/preserve_vs_reify/` | Manuscript source, bibliography and built PDF |
@@ -99,6 +103,82 @@ whether anything changed.
 | `check_paper1_manuscript_numbers.py` | 262 of 262 decimal numbers found in the sources |
 | Study 1 retrained (baseline, seed 1, both arms) | Loss history and all 42 summary values bit-identical to the stored run; only wall-clock fields differ (about 4 minutes) |
 
+## Rerun everything on another machine
+
+One driver, `.harness/scripts/rerun_paper1.py`, runs every experiment of the paper and the JF17K second dataset
+one after another (Windows or Linux, one GPU). It writes to `outputs/rerun/` with the same layout as the stored
+`outputs/`, so nothing stored is overwritten and the two can be compared at the end.
+
+Every command is the frozen one from [Reproduce the runs](#reproduce-the-runs). One setting differs: the stored
+StarE and HAHE runs idled the GPU for 150 ms after each optimiser step, against hardware resets on our machine.
+The idle does not change the computation, so the driver defaults to no idle. Pass `--step-sleep-ms 150` to match
+the stored runs exactly.
+
+| Study | Runs | Training time per run on our RTX 3060 Ti, idle removed | Peak GPU memory |
+|---|---|---|---|
+| 1 | 7 conditions, each 2 arms × 5 seeds; the `flat_text` line of condition C; the Figure 4 diagnostic (3 arms × 3 seeds) | about 4 minutes for one seed of both arms (baseline) | — |
+| 2 | 2 arms × 5 seeds, 401 epochs | 5.3 h (`hyper`), 4.0 h (`reified`) | 1.5 GiB |
+| 3 | 3 arms × 5 seeds, 401 epochs | 3.6–4.8 h | 2.8 GiB |
+| HAHE | 5 seeds, 300 epochs | 9.5 h | 3.9 GiB |
+| JF17K | 5 arms × 5 seeds, 401 epochs | 4.2–8.2 h (measured on seed 1) | 4.6 GiB |
+
+That is about 300 GPU-hours of training on that card, plus a test evaluation every 10 epochs. A GPU with 6 GB is
+enough. Each StarE and HAHE run keeps a checkpoint of about 90 MB, about 5 GB for all 55 runs.
+
+Before a run that takes days: turn off sleep, and pause operating-system updates. A forced restart stops the run.
+Running the same command again resumes it, but someone has to start that command.
+
+```bash
+git clone https://github.com/booobing/preserve-do-not-reify.git
+cd preserve-do-not-reify
+uv sync --frozen
+uv run --frozen python .harness/scripts/rerun_paper1.py setup
+uv run --frozen pytest -q
+uv run --frozen python .harness/scripts/rerun_paper1.py run --dry-run
+```
+
+`setup` downloads WD50K(100), the pinned StarE and HAHE code and the frozen text encoder of condition C. It then
+checks the JF17K files inside the StarE clone against the hashes in the plan and prints whether PyTorch sees the
+GPU. `run --dry-run` prints every command without running anything.
+
+Start the whole chain so that it keeps going after the terminal closes. `all` means run, then judge, then report.
+
+```bash
+# Linux
+nohup uv run --frozen python .harness/scripts/rerun_paper1.py all >> outputs/rerun_console.log 2>&1 &
+```
+
+```powershell
+# Windows: a minimised window that stays open while the chain runs
+Start-Process -WindowStyle Minimized uv -ArgumentList 'run','--frozen','python','.harness/scripts/rerun_paper1.py','all'
+```
+
+- **Progress:** `outputs/rerun/driver.log` records one line per run start and end. Each run's own output is
+  appended to `stdout.log` and `stderr.log` in its folder.
+- **After a crash or reboot:** start the same command again. Finished runs are skipped and a partial run
+  continues from its last checkpoint (every 5 epochs). A `.harness/tmp/LONG_RUN.lock` older than the last boot is
+  handed over; a newer one means a run is still alive, and the driver stops with exit code 3.
+- **Fewer runs:** `--studies jf17k`, `--studies study2,study3` or `--seeds 1 2` limit what runs.
+  `--studies` also sets the order.
+
+At any point, and once more at the end:
+
+```bash
+uv run --frozen python .harness/scripts/rerun_paper1.py judge
+uv run --frozen python .harness/scripts/rerun_paper1.py report
+```
+
+- **`judge`** writes each StarE-pipeline verdict next to its rerun runs. While a comparison still has unfinished
+  runs, it writes an interim table without a verdict (`--partial`). Once Study 1 is complete, it also writes the
+  Study 1 statistics to `outputs/rerun/hnn_ontology_paper1_stats/`.
+- **`report`** writes `outputs/rerun/report.md`. For the seven Study 1 conditions and the seven StarE-pipeline
+  comparisons, it shows the stored and the rerun verdict and the per-arm means. JF17K has no stored result.
+- **Exact numbers:** Study 1 reproduced bit-identically on the same GPU model, but other hardware can shift the
+  numbers slightly. The comparison is by verdict and means for that reason.
+
+Checkpoints and logs are ignored by git. The per-epoch metrics, summaries, run configurations, judgments and the
+report are not, so committing `outputs/rerun/` on a branch brings the results back.
+
 ## Reproduce the runs
 
 ### Study 1
@@ -115,14 +195,23 @@ uv run --frozen python -m src.ontology.run_encoder_benchmark_v2 --factor v1_base
 uv run --frozen python -m src.ontology.run_encoder_benchmark_v2 --factor v2a_inductive    --seeds 1 2 3 4 5 --out outputs/hnn_ontology_encoder_v2 --device auto
 uv run --frozen python -m src.ontology.run_encoder_benchmark_v2 --factor v2b_head         --seeds 1 2 3 4 5 --out outputs/hnn_ontology_encoder_v2 --device auto
 uv run --frozen python -m src.ontology.run_encoder_benchmark_v2 --factor v2c_text         --seeds 1 2 3 4 5 --out outputs/hnn_ontology_encoder_v2 --device auto
+uv run --frozen python -m src.ontology.run_encoder_benchmark_v2 --factor v2c_text         --seeds 1 2 3 4 5 --out outputs/hnn_ontology_encoder_v2 --device auto --arms flat_text
 uv run --frozen python -m src.ontology.run_encoder_benchmark_v2 --factor v2d_real         --seeds 1 2 3 4 5 --out outputs/hnn_ontology_encoder_v2 --device auto
 uv run --frozen python -m src.ontology.run_encoder_benchmark_v2 --factor v2_combined      --seeds 1 2 3 4 5 --out outputs/hnn_ontology_encoder_v2 --device auto
-uv run --frozen python -m src.ontology.run_encoder_benchmark_v2 --factor v2e_depth_parity --seeds 1 2 3 4 5 --out outputs/hnn_ontology_encoder_v2 --device auto
+uv run --frozen python -m src.ontology.run_encoder_benchmark_v2 --factor v2e_depth_parity --seeds 1 2 3 4 5 --out outputs/hnn_ontology_encoder_v2 --device auto --arms hyper reified_binary_deep
 ```
 
 Running these into `outputs/hnn_ontology_encoder_v2` overwrites the stored artifacts; use another `--out` to
 compare. Factor names map to the paper as: baseline, A inductive, B head parity, C frozen text, D real data,
 A+B+C (report-only), depth + parity.
+
+Two commands carry `--arms`, as the stored `run_config.json` files show (corrected 2026-11-12; earlier versions of
+this README left them out):
+- The depth condition trains its own control, `reified_binary_deep`. Without `--arms` the runner trains
+  `reified_binary`, and the judgment then has no control arm to compare against.
+- The structure-free `flat_text` line of condition C is report-only and quoted in the manuscript (recall@5 0.897).
+  It comes from a second command into the same folder, because the aggregate is rebuilt from every seed's summary
+  on disk.
 
 ### Studies 2 and 3 and the HAHE comparison
 
@@ -143,6 +232,7 @@ uv run --frozen python -m src.ontology.hahe_bridge.runner  --arm hahe  --seed <k
 | 2 | `stare_input_representation_v1` | `hyper` (StarE's native graph), `reified` | 401 |
 | 3 | `stare_native_encoder_v1` | `native_hyper` (`preserve`), `native_reified` (`reify`), `native_prune` (`prune`) | 401 |
 | HAHE | `hahe_same_harness_v1` | `hahe` | 300 |
+| JF17K (planned) | `second_dataset_v1` (`judged_jf17k` instead of `judged`), add `--dataset jf17k` | `hyper`, `reified`, `native_hyper`, `native_reified`, `native_prune` | 401 |
 
 On Windows, the driver runs all seeds of a study in sequence, skips finished runs and resumes partial ones after
 a reset:
@@ -151,7 +241,12 @@ a reset:
 powershell -File .harness/scripts/run_stare_judged.ps1 -Detach
 powershell -File .harness/scripts/run_stare_judged.ps1 -Detach -Arms native_hyper,native_reified,native_prune -OutRoot outputs\stare_native_encoder_v1\judged
 powershell -File .harness/scripts/run_stare_judged.ps1 -Detach -Module src.ontology.hahe_bridge.runner -Arms hahe -Epochs 300 -OutRoot outputs\hahe_same_harness_v1\judged
+powershell -File .harness/scripts/run_stare_judged.ps1 -Detach -Dataset jf17k -Arms hyper,reified,native_hyper,native_reified,native_prune -OutRoot outputs\second_dataset_v1\judged_jf17k
 ```
+
+JF17K is judged with `--no-reproduction`, because StarE published no number for the cleaned split:
+`judge_stare_input_representation.py --root outputs/second_dataset_v1/judged_jf17k --no-reproduction`, then the same
+with `--base native_hyper --other native_reified` and with `--base native_hyper --other native_prune`.
 
 The driver waits until the GPU power limit is at most 160 W (`-MaxPowerW`) and stops if the SM clock exceeds
 1,450 MHz (`-MaxClockMHz`); these guards are for our machine and can be turned off with `-SkipGpuGuard`.
@@ -193,6 +288,11 @@ after the runs.
   `src/ontology/stare_bridge/upstream.py` normalises CRLF to LF, and the two lock files carry the matching hashes.
   Before, the upstream check only passed on a Windows checkout with `core.autocrlf=true`. Data loading and
   training are untouched.
+- Added here only (2026-11-12): `.harness/scripts/rerun_paper1.py` and its tests, the optional `--src` and
+  `--out` of `.harness/scripts/paper1_statistics.py`, and the optional `--out` of
+  `.harness/scripts/probe_representation_split.py`. Without these options both scripts read and write exactly
+  what they did before. The JF17K changes (`--dataset` in the StarE runner, `--no-reproduction` in the judge,
+  `-Dataset` in the Windows driver, two tests, the plan) are copies from the research repository.
 - `pyproject.toml` keeps only the dependencies this paper uses. `uv.lock` was relocked with the original
   cutoffs, so every remaining package has the same version.
 

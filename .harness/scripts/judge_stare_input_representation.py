@@ -11,6 +11,8 @@ Best-on-test values are reported as an optimistic reference only and never judge
     uv run --frozen python .harness/scripts/judge_stare_input_representation.py \n        --root outputs/stare_native_encoder_v1/judged --base native_hyper --other native_reified
     # the other arm in its own tree with its own budget (charter-hahe-same-harness-v1 §4):
     uv run --frozen python .harness/scripts/judge_stare_input_representation.py --root outputs/stare_native_encoder_v1/judged         --base native_hyper --other hahe --other-root outputs/hahe_same_harness_v1/judged --other-epochs 300
+    # second dataset (charter-second-dataset-v1 §9): no published number for the cleaned JF17K split
+    uv run --frozen python .harness/scripts/judge_stare_input_representation.py --root outputs/second_dataset_v1/judged_jf17k --no-reproduction
 """
 
 from __future__ import annotations
@@ -104,9 +106,10 @@ def reproduction_check(hyper_final_mrr: Sequence[float], *, reference: float = S
 
 def build_report(root: Path, *, epochs: int, seeds: Sequence[int] = SEEDS, partial: bool = False,
                  base: str = "hyper", other: str = "reified", other_root: Path | None = None,
-                 other_epochs: int | None = None) -> dict[str, Any]:
+                 other_epochs: int | None = None, reproduction: bool = True) -> dict[str, Any]:
     """`other_root` / `other_epochs` let the compared arm live in its own tree with its own budget;
-    each arm is then judged at its own final epoch. Both default to the base arm's."""
+    each arm is then judged at its own final epoch. Both default to the base arm's.
+    `reproduction=False` drops the port check where the paper has no number for the split (JF17K cleaned)."""
     arms = (base, other)
     roots = {base: root, other: other_root if other_root is not None else root}
     arm_epochs = {base: epochs, other: other_epochs if other_epochs is not None else epochs}
@@ -140,7 +143,7 @@ def build_report(root: Path, *, epochs: int, seeds: Sequence[int] = SEEDS, parti
         stats[m] = paired_stats([a - b for a, b in zip(other_vals, base_vals, strict=True)])
     report[f"wins_{other}_{base}_ties"] = wins
     report[f"paired_{other}_minus_{base}"] = stats
-    if base == "hyper":  # the upstream-StarE arm; the port check only applies to it
+    if base == "hyper" and reproduction:  # the upstream-StarE arm; the port check only applies to it
         report["reproduction"] = reproduction_check([r["hyper"]["mrr"] for r in complete])
     if missing and not partial:
         raise SystemExit(f"incomplete: {missing}; use --partial for an interim table")
@@ -203,10 +206,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--other", default="reified", help="compared arm (first element of every win tuple)")
     parser.add_argument("--other-root", default=None, help="tree of the compared arm (default: --root)")
     parser.add_argument("--other-epochs", type=int, default=None, help="final epoch of the compared arm (default: --epochs)")
+    parser.add_argument("--no-reproduction", action="store_true",
+                        help="skip the port check against the WD50K(100) paper MRR (other datasets, charter-second-dataset-v1 §9)")
     args = parser.parse_args(argv)
     root = Path(args.root)
     report = build_report(root, epochs=args.epochs, partial=args.partial, base=args.base, other=args.other,
-                          other_root=Path(args.other_root) if args.other_root else None, other_epochs=args.other_epochs)
+                          other_root=Path(args.other_root) if args.other_root else None, other_epochs=args.other_epochs,
+                          reproduction=not args.no_reproduction)
     print_report(report)
     if report.get("verdict") is not None:
         write_outputs(report, root)

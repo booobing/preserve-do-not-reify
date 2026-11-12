@@ -230,6 +230,18 @@ def test_restore_refuses_a_checkpoint_with_non_finite_tensors():
         runner.restore(state, payload)
 
 
+def test_dataset_option_defaults_to_wd50k_100_and_overrides_nothing():
+    """charter-second-dataset-v1: without --dataset a run is configured exactly as before."""
+    from src.ontology.stare_bridge import runner
+
+    args = runner.build_parser().parse_args(["--arm", "hyper", "--epochs", "1", "--out", "x"])
+    assert args.dataset == "wd50k_100" and runner.DATASET_SETTINGS["wd50k_100"] == {}
+    assert runner.DATASET_SETTINGS["wikipeople"] == {"CLEANED_DATASET": False, "MAX_QPAIRS": 7}, "StarE README"
+    assert runner.DATASET_SETTINGS["jf17k"] == {"CLEANED_DATASET": True}, "leakage-cleaned split"
+    with pytest.raises(SystemExit):
+        runner.build_parser().parse_args(["--arm", "hyper", "--epochs", "1", "--out", "x", "--dataset", "fb15k"])
+
+
 def test_fresh_start_refuses_an_out_dir_that_already_has_metrics(tmp_path):
     from src.ontology.stare_bridge import runner
 

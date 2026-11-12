@@ -10,6 +10,7 @@ QA test questions, so the only thing that differs is how a fact is represented.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -32,6 +33,10 @@ SEEDS = [1, 2, 3]
 # behind it, so nothing could check those numbers the way verify_paper1_claims.py checks the judged
 # tables, and any figure using them would have had to hardcode values.
 OUT = Path(__file__).resolve().parents[2] / "outputs" / "hnn_ontology_representation_split"
+# optional --out (rerun_paper1.py writes a rerun elsewhere); without it the stored folder, as before
+_cli = argparse.ArgumentParser(description="Study 1 diagnostic behind Figure 4")
+_cli.add_argument("--out", default=str(OUT))
+OUT = Path(_cli.parse_args().out)
 
 enable_determinism(True)
 device = resolve_device("auto")

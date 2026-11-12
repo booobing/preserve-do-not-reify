@@ -88,6 +88,14 @@ def test_build_report_reified_wins_and_writes_outputs(tmp_path):
     assert (tmp_path / "summary.csv").read_text(encoding="utf-8").count("\n") == 6
 
 
+def test_reproduction_check_can_be_dropped_for_other_datasets(tmp_path):
+    j = _mod()
+    _tree(tmp_path, hyper=[(0.40, 0.55)] * 5, reified=[(0.38, 0.53)] * 5)
+    assert "reproduction" in j.build_report(tmp_path, epochs=401)
+    report = j.build_report(tmp_path, epochs=401, reproduction=False)
+    assert "reproduction" not in report and report["verdict"] == "hyper_wins"
+
+
 def test_build_report_hyper_wins_and_no_order(tmp_path):
     j = _mod()
     _tree(tmp_path, hyper=[(0.66, 0.80)] * 5, reified=[(0.60, 0.75)] * 5)
