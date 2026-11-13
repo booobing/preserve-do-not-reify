@@ -57,6 +57,18 @@ uv sync --frozen
 
 Always run with `uv run --frozen` so the environment stays exactly the locked one.
 
+`uv.lock` holds 89 packages for every platform, but a sync installs only the ones for yours. The installed count
+includes the project itself and the `dev` group (pytest, hypothesis, Ruff):
+
+| Platform | Packages installed |
+|---|---|
+| Windows | 70 (measured) |
+| Linux x86-64 | 87, read from the lock's platform markers: PyTorch from PyPI adds 17 CUDA runtime packages and Triton |
+| macOS | 69, read from the lock's platform markers |
+
+To confirm the environment matches the lock, run `uv sync --frozen --dry-run`; it should say "Would make no
+changes".
+
 Fetch the data and the pinned upstream code (network access needed once). WD50K(100) must come first, because
 the StarE check compares StarE's copy with it:
 
@@ -93,7 +105,7 @@ whether anything changed.
 | Check | Result |
 |---|---|
 | Copied files vs. the research repository | 366 of 366 identical (before the line-ending fix below) |
-| `uv sync --frozen` | 89 packages, every version the same as in the research environment |
+| `uv sync --frozen` | Installed 70 packages (the lock holds 89 for all platforms), every version the same as in the research environment |
 | Fetch checks | StarE `b294b9e2` and HAHE `e35e0a7b` verified |
 | `pytest -q` | 65 passed, none skipped |
 | Verdicts | Study 2 `hyper_wins` (StarE port 0.6553 vs. published 0.654); Study 3 `native_hyper_wins` twice; HAHE comparison `hahe_wins` |
