@@ -1,0 +1,145 @@
+2026-11-13 12:07:12 start study1 v1_baseline (hyper,reified_binary): C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.run_encoder_benchmark_v2 --factor v1_baseline --seeds 1 2 3 4 5 --out C:\code\preserve-do-not-reify\outputs\rerun\hnn_ontology_encoder_v2 --device auto
+2026-11-13 12:20:05 end study1 v1_baseline (hyper,reified_binary) exit 0
+2026-11-13 12:20:05 start study1 v2a_inductive (hyper,reified_binary): C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.run_encoder_benchmark_v2 --factor v2a_inductive --seeds 1 2 3 4 5 --out C:\code\preserve-do-not-reify\outputs\rerun\hnn_ontology_encoder_v2 --device auto
+2026-11-13 12:28:24 end study1 v2a_inductive (hyper,reified_binary) exit 0
+2026-11-13 12:28:24 start study1 v2b_head (hyper,reified_binary): C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.run_encoder_benchmark_v2 --factor v2b_head --seeds 1 2 3 4 5 --out C:\code\preserve-do-not-reify\outputs\rerun\hnn_ontology_encoder_v2 --device auto
+2026-11-13 12:36:39 end study1 v2b_head (hyper,reified_binary) exit 0
+2026-11-13 12:36:40 start study1 v2c_text (hyper,reified_binary): C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.run_encoder_benchmark_v2 --factor v2c_text --seeds 1 2 3 4 5 --out C:\code\preserve-do-not-reify\outputs\rerun\hnn_ontology_encoder_v2 --device auto
+2026-11-13 12:45:41 end study1 v2c_text (hyper,reified_binary) exit 0
+2026-11-13 12:45:41 start study1 v2c_text (flat_text): C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.run_encoder_benchmark_v2 --factor v2c_text --seeds 1 2 3 4 5 --out C:\code\preserve-do-not-reify\outputs\rerun\hnn_ontology_encoder_v2 --device auto --arms flat_text
+2026-11-13 12:48:50 end study1 v2c_text (flat_text) exit 0
+2026-11-13 12:48:50 start study1 v2d_real (hyper,reified_binary): C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.run_encoder_benchmark_v2 --factor v2d_real --seeds 1 2 3 4 5 --out C:\code\preserve-do-not-reify\outputs\rerun\hnn_ontology_encoder_v2 --device auto
+2026-11-13 13:36:52 end study1 v2d_real (hyper,reified_binary) exit 0
+2026-11-13 13:36:52 start study1 v2_combined (hyper,reified_binary): C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.run_encoder_benchmark_v2 --factor v2_combined --seeds 1 2 3 4 5 --out C:\code\preserve-do-not-reify\outputs\rerun\hnn_ontology_encoder_v2 --device auto
+2026-11-13 13:45:00 end study1 v2_combined (hyper,reified_binary) exit 0
+2026-11-13 13:45:00 start study1 v2e_depth_parity (hyper,reified_binary_deep): C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.run_encoder_benchmark_v2 --factor v2e_depth_parity --seeds 1 2 3 4 5 --out C:\code\preserve-do-not-reify\outputs\rerun\hnn_ontology_encoder_v2 --device auto --arms hyper reified_binary_deep
+2026-11-13 13:53:48 end study1 v2e_depth_parity (hyper,reified_binary_deep) exit 0
+2026-11-13 13:53:48 start study1 figure4_probe: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe C:\code\preserve-do-not-reify\.harness\scripts\probe_representation_split.py --out C:\code\preserve-do-not-reify\outputs\rerun\hnn_ontology_representation_split
+2026-11-13 14:00:26 end study1 figure4_probe exit 0
+2026-11-13 14:00:26 start study2 hyper seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\hyper\seed_1
+2026-11-13 17:03:23 end study2 hyper seed 1 exit 0
+2026-11-13 17:03:23 start study2 reified seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\reified\seed_1
+2026-11-13 19:31:14 end study2 reified seed 1 exit 0
+2026-11-13 19:31:14 start study2 hyper seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\hyper\seed_2
+2026-11-13 22:41:58 end study2 hyper seed 2 exit 0
+2026-11-13 22:41:58 start study2 reified seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\reified\seed_2
+2026-11-14 01:07:36 end study2 reified seed 2 exit 0
+2026-11-14 01:07:36 start study2 hyper seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\hyper\seed_3
+2026-11-14 04:00:34 end study2 hyper seed 3 exit 1073807364
+2026-11-14 04:00:34 stop after a failure; see C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\hyper\seed_3\stderr.log
+2026-11-17 22:42:29 skip study1 v1_baseline (hyper,reified_binary) (finished)
+2026-11-17 22:42:29 skip study1 v2a_inductive (hyper,reified_binary) (finished)
+2026-11-17 22:42:29 skip study1 v2b_head (hyper,reified_binary) (finished)
+2026-11-17 22:42:29 skip study1 v2c_text (hyper,reified_binary) (finished)
+2026-11-17 22:42:29 skip study1 v2c_text (flat_text) (finished)
+2026-11-17 22:42:29 skip study1 v2d_real (hyper,reified_binary) (finished)
+2026-11-17 22:42:29 skip study1 v2_combined (hyper,reified_binary) (finished)
+2026-11-17 22:42:29 skip study1 v2e_depth_parity (hyper,reified_binary_deep) (finished)
+2026-11-17 22:42:29 skip study1 figure4_probe (finished)
+2026-11-17 22:42:29 skip study2 hyper seed 1 (finished)
+2026-11-17 22:42:29 skip study2 reified seed 1 (finished)
+2026-11-17 22:42:29 skip study2 hyper seed 2 (finished)
+2026-11-17 22:42:29 skip study2 reified seed 2 (finished)
+2026-11-17 22:42:29 lock left from before the last boot: handing it over (--steal-lock)
+2026-11-17 22:42:29 start study2 hyper seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\hyper\seed_3 --steal-lock
+2026-11-17 22:54:49 end study2 hyper seed 3 exit 0
+2026-11-17 22:54:49 start study2 reified seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\reified\seed_3
+2026-11-18 01:20:03 end study2 reified seed 3 exit 0
+2026-11-18 01:20:03 start study2 hyper seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\hyper\seed_4
+2026-11-18 04:21:37 end study2 hyper seed 4 exit 0
+2026-11-18 04:21:37 start study2 reified seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\reified\seed_4
+2026-11-18 06:46:38 end study2 reified seed 4 exit 0
+2026-11-18 06:46:38 start study2 hyper seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\hyper\seed_5
+2026-11-18 09:48:11 end study2 hyper seed 5 exit 0
+2026-11-18 09:48:11 start study2 reified seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_input_representation_v1\judged\reified\seed_5
+2026-11-18 12:13:17 end study2 reified seed 5 exit 0
+2026-11-18 12:13:17 start study3 native_hyper seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_hyper\seed_1
+2026-11-18 13:45:14 end study3 native_hyper seed 1 exit 0
+2026-11-18 13:45:14 start study3 native_reified seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_reified\seed_1
+2026-11-18 16:31:19 end study3 native_reified seed 1 exit 0
+2026-11-18 16:31:19 start study3 native_prune seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_prune\seed_1
+2026-11-18 17:47:50 end study3 native_prune seed 1 exit 0
+2026-11-18 17:47:50 start study3 native_hyper seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_hyper\seed_2
+2026-11-18 19:21:11 end study3 native_hyper seed 2 exit 0
+2026-11-18 19:21:11 start study3 native_reified seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_reified\seed_2
+2026-11-18 22:07:03 end study3 native_reified seed 2 exit 0
+2026-11-18 22:07:03 start study3 native_prune seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_prune\seed_2
+2026-11-18 23:22:59 end study3 native_prune seed 2 exit 0
+2026-11-18 23:22:59 start study3 native_hyper seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_hyper\seed_3
+2026-11-19 00:56:05 end study3 native_hyper seed 3 exit 0
+2026-11-19 00:56:05 start study3 native_reified seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_reified\seed_3
+2026-11-19 03:41:47 end study3 native_reified seed 3 exit 0
+2026-11-19 03:41:47 start study3 native_prune seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_prune\seed_3
+2026-11-19 04:57:42 end study3 native_prune seed 3 exit 0
+2026-11-19 04:57:42 start study3 native_hyper seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_hyper\seed_4
+2026-11-19 06:30:54 end study3 native_hyper seed 4 exit 0
+2026-11-19 06:30:54 start study3 native_reified seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_reified\seed_4
+2026-11-19 09:16:29 end study3 native_reified seed 4 exit 0
+2026-11-19 09:16:29 start study3 native_prune seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_prune\seed_4
+2026-11-19 10:32:45 end study3 native_prune seed 4 exit 0
+2026-11-19 10:32:45 start study3 native_hyper seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_hyper\seed_5
+2026-11-19 12:05:42 end study3 native_hyper seed 5 exit 0
+2026-11-19 12:05:42 start study3 native_reified seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_reified\seed_5
+2026-11-19 14:49:51 end study3 native_reified seed 5 exit 0
+2026-11-19 14:49:51 start study3 native_prune seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\stare_native_encoder_v1\judged\native_prune\seed_5
+2026-11-19 16:03:30 end study3 native_prune seed 5 exit 0
+2026-11-19 16:03:30 start hahe hahe seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.hahe_bridge.runner --arm hahe --seed 1 --epochs 300 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\hahe_same_harness_v1\judged\hahe\seed_1
+2026-11-19 20:17:57 end hahe hahe seed 1 exit 0
+2026-11-19 20:17:57 start hahe hahe seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.hahe_bridge.runner --arm hahe --seed 2 --epochs 300 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\hahe_same_harness_v1\judged\hahe\seed_2
+2026-11-20 00:29:27 end hahe hahe seed 2 exit 0
+2026-11-20 00:29:27 start hahe hahe seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.hahe_bridge.runner --arm hahe --seed 3 --epochs 300 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\hahe_same_harness_v1\judged\hahe\seed_3
+2026-11-20 04:39:57 end hahe hahe seed 3 exit 0
+2026-11-20 04:39:57 start hahe hahe seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.hahe_bridge.runner --arm hahe --seed 4 --epochs 300 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\hahe_same_harness_v1\judged\hahe\seed_4
+2026-11-20 08:50:08 end hahe hahe seed 4 exit 0
+2026-11-20 08:50:08 start hahe hahe seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.hahe_bridge.runner --arm hahe --seed 5 --epochs 300 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\hahe_same_harness_v1\judged\hahe\seed_5
+2026-11-20 13:14:05 end hahe hahe seed 5 exit 0
+2026-11-20 13:14:05 start jf17k hyper seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\hyper\seed_1 --dataset jf17k
+2026-11-20 16:38:36 end jf17k hyper seed 1 exit 0
+2026-11-20 16:38:36 start jf17k reified seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\reified\seed_1 --dataset jf17k
+2026-11-20 21:10:35 end jf17k reified seed 1 exit 0
+2026-11-20 21:10:35 start jf17k native_hyper seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_hyper\seed_1 --dataset jf17k
+2026-11-20 23:43:58 end jf17k native_hyper seed 1 exit 0
+2026-11-20 23:43:58 start jf17k native_reified seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_reified\seed_1 --dataset jf17k
+2026-11-21 04:32:33 end jf17k native_reified seed 1 exit 0
+2026-11-21 04:32:33 start jf17k native_prune seed 1: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 1 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_prune\seed_1 --dataset jf17k
+2026-11-21 06:57:57 end jf17k native_prune seed 1 exit 0
+2026-11-21 06:57:57 start jf17k hyper seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\hyper\seed_2 --dataset jf17k
+2026-11-21 10:17:51 end jf17k hyper seed 2 exit 0
+2026-11-21 10:17:51 start jf17k reified seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\reified\seed_2 --dataset jf17k
+2026-11-21 14:46:41 end jf17k reified seed 2 exit 0
+2026-11-21 14:46:41 start jf17k native_hyper seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_hyper\seed_2 --dataset jf17k
+2026-11-21 17:21:11 end jf17k native_hyper seed 2 exit 0
+2026-11-21 17:21:11 start jf17k native_reified seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_reified\seed_2 --dataset jf17k
+2026-11-21 22:10:53 end jf17k native_reified seed 2 exit 0
+2026-11-21 22:10:53 start jf17k native_prune seed 2: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 2 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_prune\seed_2 --dataset jf17k
+2026-11-22 00:36:47 end jf17k native_prune seed 2 exit 0
+2026-11-22 00:36:47 start jf17k hyper seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\hyper\seed_3 --dataset jf17k
+2026-11-22 03:57:23 end jf17k hyper seed 3 exit 0
+2026-11-22 03:57:23 start jf17k reified seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\reified\seed_3 --dataset jf17k
+2026-11-22 08:24:37 end jf17k reified seed 3 exit 0
+2026-11-22 08:24:37 start jf17k native_hyper seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_hyper\seed_3 --dataset jf17k
+2026-11-22 10:57:46 end jf17k native_hyper seed 3 exit 0
+2026-11-22 10:57:46 start jf17k native_reified seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_reified\seed_3 --dataset jf17k
+2026-11-22 15:46:27 end jf17k native_reified seed 3 exit 0
+2026-11-22 15:46:27 start jf17k native_prune seed 3: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 3 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_prune\seed_3 --dataset jf17k
+2026-11-22 18:11:41 end jf17k native_prune seed 3 exit 0
+2026-11-22 18:11:41 start jf17k hyper seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\hyper\seed_4 --dataset jf17k
+2026-11-22 21:32:09 end jf17k hyper seed 4 exit 0
+2026-11-22 21:32:09 start jf17k reified seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\reified\seed_4 --dataset jf17k
+2026-11-23 01:58:15 end jf17k reified seed 4 exit 0
+2026-11-23 01:58:15 start jf17k native_hyper seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_hyper\seed_4 --dataset jf17k
+2026-11-23 04:29:57 end jf17k native_hyper seed 4 exit 0
+2026-11-23 04:29:57 start jf17k native_reified seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_reified\seed_4 --dataset jf17k
+2026-11-23 09:18:24 end jf17k native_reified seed 4 exit 0
+2026-11-23 09:18:24 start jf17k native_prune seed 4: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 4 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_prune\seed_4 --dataset jf17k
+2026-11-23 11:44:24 end jf17k native_prune seed 4 exit 0
+2026-11-23 11:44:24 start jf17k hyper seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm hyper --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\hyper\seed_5 --dataset jf17k
+2026-11-23 15:05:48 end jf17k hyper seed 5 exit 0
+2026-11-23 15:05:48 start jf17k reified seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm reified --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\reified\seed_5 --dataset jf17k
+2026-11-23 19:34:19 end jf17k reified seed 5 exit 0
+2026-11-23 19:34:19 start jf17k native_hyper seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_hyper --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_hyper\seed_5 --dataset jf17k
+2026-11-23 22:09:15 end jf17k native_hyper seed 5 exit 0
+2026-11-23 22:09:15 start jf17k native_reified seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_reified --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_reified\seed_5 --dataset jf17k
+2026-11-24 02:59:31 end jf17k native_reified seed 5 exit 0
+2026-11-24 02:59:31 start jf17k native_prune seed 5: C:\code\preserve-do-not-reify\.venv\Scripts\python.exe -m src.ontology.stare_bridge.runner --arm native_prune --seed 5 --epochs 401 --eval-every 10 --chunk 5 --device cuda --use-test --resume --step-sleep-ms 0 --out C:\code\preserve-do-not-reify\outputs\rerun\second_dataset_v1\judged_jf17k\native_prune\seed_5 --dataset jf17k
+2026-11-24 05:26:09 end jf17k native_prune seed 5 exit 0

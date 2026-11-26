@@ -1,0 +1,58 @@
+{
+  "factor": "v2b_head",
+  "factor_config": {
+    "inductive": false,
+    "head_parity": true,
+    "text_tower": "hashing",
+    "real": false
+  },
+  "arm": "reified_binary",
+  "seed": 1,
+  "params": 351553,
+  "steps": 1500,
+  "batch_size": 32,
+  "lr": 0.002,
+  "first_loss": 6.390249252319336,
+  "final_loss": 1.5308279991149902,
+  "retrieval": {
+    "recall@1": 0.28205129504203796,
+    "recall@5": 0.7350427508354187,
+    "recall@10": 0.8461539149284363,
+    "mrr": 0.4791506230831146,
+    "n": 117.0
+  },
+  "completion": {
+    "acc@1": 0.3813559322033898,
+    "acc@3": 0.6864406779661016,
+    "n": 118.0
+  },
+  "val_retrieval": {
+    "recall@1": 0.156521737575531,
+    "recall@5": 0.6608695387840271,
+    "recall@10": 0.8434782028198242,
+    "mrr": 0.37749844789505005,
+    "n": 115.0
+  },
+  "val_completion": {
+    "acc@1": 0.4576271186440678,
+    "acc@3": 0.7796610169491526,
+    "n": 118.0
+  },
+  "inductive": {
+    "inductive": 0.0
+  },
+  "mask_chunk": 128,
+  "wall_time_s": 55.6159914000018,
+  "peak_vram_mb": 101.3603515625,
+  "device": "cuda",
+  "deterministic": true,
+  "model_config": {
+    "d": 64,
+    "layers": 2,
+    "text_dim": 64,
+    "text_buckets": 4096,
+    "dropout": 0.0,
+    "head_parity": true,
+    "text_tower": "hashing"
+  }
+}

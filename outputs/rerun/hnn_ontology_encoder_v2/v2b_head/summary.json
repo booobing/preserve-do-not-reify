@@ -1,0 +1,582 @@
+[
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "hyper",
+    "seed": 1,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 7.1880388259887695,
+    "final_loss": 1.2774782180786133,
+    "retrieval": {
+      "recall@1": 0.4529914855957031,
+      "recall@5": 0.8205128908157349,
+      "recall@10": 0.9059829711914062,
+      "mrr": 0.6266148686408997,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.5,
+      "acc@3": 0.7288135593220338,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.52173912525177,
+      "recall@5": 0.8434782028198242,
+      "recall@10": 0.9478260278701782,
+      "mrr": 0.6586461067199707,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4915254237288136,
+      "acc@3": 0.7796610169491526,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 47.79286439999123,
+    "peak_vram_mb": 82.171875,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "hyper",
+    "seed": 2,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.965511798858643,
+    "final_loss": 0.9099977016448975,
+    "retrieval": {
+      "recall@1": 0.46153849363327026,
+      "recall@5": 0.8803419470787048,
+      "recall@10": 0.9487180113792419,
+      "mrr": 0.6354554295539856,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.5084745762711864,
+      "acc@3": 0.7711864406779662,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.46956518292427063,
+      "recall@5": 0.7913042902946472,
+      "recall@10": 0.8869564533233643,
+      "mrr": 0.6196010112762451,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.5169491525423728,
+      "acc@3": 0.8135593220338984,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 48.982379700028105,
+    "peak_vram_mb": 82.1728515625,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "hyper",
+    "seed": 3,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 7.224139213562012,
+    "final_loss": 1.4346771240234375,
+    "retrieval": {
+      "recall@1": 0.5470085740089417,
+      "recall@5": 0.8717949390411377,
+      "recall@10": 0.9316239953041077,
+      "mrr": 0.6830562949180603,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.4745762711864407,
+      "acc@3": 0.7627118644067796,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.417391300201416,
+      "recall@5": 0.8608695268630981,
+      "recall@10": 0.9391303658485413,
+      "mrr": 0.6022149920463562,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.5084745762711864,
+      "acc@3": 0.8220338983050848,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 45.52106400000048,
+    "peak_vram_mb": 82.1708984375,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "hyper",
+    "seed": 4,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.3140764236450195,
+    "final_loss": 0.7970554232597351,
+    "retrieval": {
+      "recall@1": 0.5555555820465088,
+      "recall@5": 0.8632479310035706,
+      "recall@10": 0.9401710033416748,
+      "mrr": 0.6950616836547852,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.5169491525423728,
+      "acc@3": 0.7627118644067796,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.49565213918685913,
+      "recall@5": 0.8260869383811951,
+      "recall@10": 0.9043477773666382,
+      "mrr": 0.6396436095237732,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.559322033898305,
+      "acc@3": 0.7796610169491526,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 45.67577109998092,
+    "peak_vram_mb": 82.1708984375,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "hyper",
+    "seed": 5,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 5.991250038146973,
+    "final_loss": 0.9933165907859802,
+    "retrieval": {
+      "recall@1": 0.5384615659713745,
+      "recall@5": 0.8803419470787048,
+      "recall@10": 0.9401710033416748,
+      "mrr": 0.6954261064529419,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.5084745762711864,
+      "acc@3": 0.7542372881355932,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.5130434632301331,
+      "recall@5": 0.8434782028198242,
+      "recall@10": 0.9043477773666382,
+      "mrr": 0.6507601737976074,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4915254237288136,
+      "acc@3": 0.7796610169491526,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 46.782687799975974,
+    "peak_vram_mb": 82.171875,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "reified_binary",
+    "seed": 1,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.390249252319336,
+    "final_loss": 1.5308279991149902,
+    "retrieval": {
+      "recall@1": 0.28205129504203796,
+      "recall@5": 0.7350427508354187,
+      "recall@10": 0.8461539149284363,
+      "mrr": 0.4791506230831146,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.3813559322033898,
+      "acc@3": 0.6864406779661016,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.156521737575531,
+      "recall@5": 0.6608695387840271,
+      "recall@10": 0.8434782028198242,
+      "mrr": 0.37749844789505005,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4576271186440678,
+      "acc@3": 0.7796610169491526,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 55.6159914000018,
+    "peak_vram_mb": 101.3603515625,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "reified_binary",
+    "seed": 2,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 7.013389587402344,
+    "final_loss": 1.4951512813568115,
+    "retrieval": {
+      "recall@1": 0.2649572789669037,
+      "recall@5": 0.7008547186851501,
+      "recall@10": 0.8632479310035706,
+      "mrr": 0.44922924041748047,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.4067796610169492,
+      "acc@3": 0.7457627118644068,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.21739129722118378,
+      "recall@5": 0.6869564652442932,
+      "recall@10": 0.8173912763595581,
+      "mrr": 0.41939952969551086,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.5423728813559322,
+      "acc@3": 0.8135593220338984,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 48.01614890000201,
+    "peak_vram_mb": 101.361328125,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "reified_binary",
+    "seed": 3,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 5.927392959594727,
+    "final_loss": 1.564335823059082,
+    "retrieval": {
+      "recall@1": 0.25641027092933655,
+      "recall@5": 0.5470085740089417,
+      "recall@10": 0.7008547186851501,
+      "mrr": 0.395394504070282,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.4067796610169492,
+      "acc@3": 0.6779661016949152,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.1826086938381195,
+      "recall@5": 0.4782608449459076,
+      "recall@10": 0.6956521272659302,
+      "mrr": 0.33735737204551697,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.423728813559322,
+      "acc@3": 0.7203389830508474,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 53.01366019999841,
+    "peak_vram_mb": 101.359375,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "reified_binary",
+    "seed": 4,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.6958208084106445,
+    "final_loss": 1.2842777967453003,
+    "retrieval": {
+      "recall@1": 0.28205129504203796,
+      "recall@5": 0.7264957427978516,
+      "recall@10": 0.8803419470787048,
+      "mrr": 0.4842517077922821,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.4406779661016949,
+      "acc@3": 0.7627118644067796,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.2695651948451996,
+      "recall@5": 0.6608695387840271,
+      "recall@10": 0.7913042902946472,
+      "mrr": 0.4527607262134552,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.5254237288135594,
+      "acc@3": 0.7966101694915254,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 48.61616130001494,
+    "peak_vram_mb": 101.359375,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2b_head",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false
+    },
+    "arm": "reified_binary",
+    "seed": 5,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.156618118286133,
+    "final_loss": 1.3850877285003662,
+    "retrieval": {
+      "recall@1": 0.32478633522987366,
+      "recall@5": 0.8034188151359558,
+      "recall@10": 0.8632479310035706,
+      "mrr": 0.5224868655204773,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.4406779661016949,
+      "acc@3": 0.7203389830508474,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.3391304314136505,
+      "recall@5": 0.7652173638343811,
+      "recall@10": 0.8956521153450012,
+      "mrr": 0.5122156739234924,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4830508474576271,
+      "acc@3": 0.7542372881355932,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 52.96749939999427,
+    "peak_vram_mb": 101.3603515625,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  }
+]

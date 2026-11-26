@@ -1,0 +1,58 @@
+{
+  "factor": "v2c_text",
+  "factor_config": {
+    "inductive": false,
+    "head_parity": false,
+    "text_tower": "sentence_transformer",
+    "real": false
+  },
+  "arm": "reified_binary",
+  "seed": 3,
+  "params": 97345,
+  "steps": 1500,
+  "batch_size": 32,
+  "lr": 0.002,
+  "first_loss": 6.063105583190918,
+  "final_loss": 2.2439613342285156,
+  "retrieval": {
+    "recall@1": 0.12820513546466827,
+    "recall@5": 0.41880345344543457,
+    "recall@10": 0.6752136945724487,
+    "mrr": 0.2829844355583191,
+    "n": 117.0
+  },
+  "completion": {
+    "acc@1": 0.2288135593220339,
+    "acc@3": 0.5254237288135594,
+    "n": 118.0
+  },
+  "val_retrieval": {
+    "recall@1": 0.16521738469600677,
+    "recall@5": 0.46086955070495605,
+    "recall@10": 0.7043477892875671,
+    "mrr": 0.30932649970054626,
+    "n": 115.0
+  },
+  "val_completion": {
+    "acc@1": 0.17796610169491525,
+    "acc@3": 0.4915254237288136,
+    "n": 118.0
+  },
+  "inductive": {
+    "inductive": 0.0
+  },
+  "mask_chunk": 128,
+  "wall_time_s": 53.6187382999924,
+  "peak_vram_mb": 1029.4970703125,
+  "device": "cuda",
+  "deterministic": true,
+  "model_config": {
+    "d": 64,
+    "layers": 2,
+    "text_dim": 64,
+    "text_buckets": 4096,
+    "dropout": 0.0,
+    "head_parity": false,
+    "text_tower": "sentence_transformer"
+  }
+}

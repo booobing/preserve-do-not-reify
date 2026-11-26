@@ -1,0 +1,97 @@
+{
+  "arm": "native_hyper",
+  "seed": 5,
+  "eval_split": "test",
+  "eval_queries": 10594,
+  "params": 5318216,
+  "device": "cuda",
+  "upstream_commit": "b294b9e2cde97ab9e81d2736b7f1f0959c9fd98b",
+  "graph": {
+    "statements_in_graph": 26017,
+    "mode": "hyper",
+    "nodes": 18792,
+    "statement_nodes": 0,
+    "hyperedges": 26017,
+    "memberships": 89208,
+    "edge_types": 560,
+    "roles": 281
+  },
+  "shims": {
+    "torch_scatter": "shim",
+    "wandb": "shim"
+  },
+  "candidate_entities": 10874,
+  "excluded_entities": 7918,
+  "epochs_done": 401,
+  "epochs_target": 401,
+  "last_eval": {
+    "epoch": 401,
+    "metrics": {
+      "count": 5297.0,
+      "mr": 357.66046818954123,
+      "mrr": 0.6666580511305227,
+      "hits_at 1": 0.6052482537285255,
+      "hits_at 3": 0.7043609590334152,
+      "hits_at 5": 0.7381536718897489,
+      "hits_at 10": 0.7796866150651312
+    },
+    "object_prediction": {
+      "count": 5297.0,
+      "mr": 262.2356050594676,
+      "mrr": 0.6751133042145208,
+      "hits_at 1": 0.6105342646781197,
+      "hits_at 3": 0.7185199169341137,
+      "hits_at 5": 0.7504247687370209,
+      "hits_at 10": 0.7870492731734944
+    },
+    "subject_prediction": {
+      "count": 5297.0,
+      "mr": 453.08533131961485,
+      "mrr": 0.6582027980465247,
+      "hits_at 1": 0.5999622427789315,
+      "hits_at 3": 0.6902020011327167,
+      "hits_at 5": 0.7258825750424769,
+      "hits_at 10": 0.772323956956768
+    },
+    "queries": 10594,
+    "time_s": 1.6680665999883786
+  },
+  "best_eval": {
+    "epoch": 401,
+    "metrics": {
+      "count": 5297.0,
+      "mr": 357.66046818954123,
+      "mrr": 0.6666580511305227,
+      "hits_at 1": 0.6052482537285255,
+      "hits_at 3": 0.7043609590334152,
+      "hits_at 5": 0.7381536718897489,
+      "hits_at 10": 0.7796866150651312
+    },
+    "object_prediction": {
+      "count": 5297.0,
+      "mr": 262.2356050594676,
+      "mrr": 0.6751133042145208,
+      "hits_at 1": 0.6105342646781197,
+      "hits_at 3": 0.7185199169341137,
+      "hits_at 5": 0.7504247687370209,
+      "hits_at 10": 0.7870492731734944
+    },
+    "subject_prediction": {
+      "count": 5297.0,
+      "mr": 453.08533131961485,
+      "mrr": 0.6582027980465247,
+      "hits_at 1": 0.5999622427789315,
+      "hits_at 3": 0.6902020011327167,
+      "hits_at 5": 0.7258825750424769,
+      "hits_at 10": 0.772323956956768
+    },
+    "queries": 10594,
+    "time_s": 1.6680665999883786
+  },
+  "train_time_s": 5498.694662570953,
+  "eval_time_s": 67.46419609995792,
+  "mean_epoch_time_s": 13.7124555176333,
+  "peak_vram_mb": 1309.4765625,
+  "wall_this_process_s": 5575.690132379532,
+  "resumed": false
+}
