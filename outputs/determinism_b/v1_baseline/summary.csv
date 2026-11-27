@@ -1,0 +1,2 @@
+factor,arm,seed,params,steps,first_loss,final_loss,recall@5,mrr_retrieval,acc@1,acc@3,acc@10,mrr_completion,wall_time_s,peak_vram_mb,device
+v1_baseline,reified_binary,1,351553,1500,6.494288444519043,1.708423137664795,0.692307710647583,0.4589431881904602,0.4406779661016949,0.7033898305084746,,,51.904380599968135,101.35009765625,cuda

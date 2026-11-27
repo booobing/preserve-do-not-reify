@@ -1,0 +1,17 @@
+{
+  "rule": "charter-hnn-ontology-encoder-v2 §7 (v1_baseline)",
+  "factor": "v1_baseline",
+  "proposal": "hyper",
+  "control": "reified_binary",
+  "metrics": [
+    "retrieval.recall@5",
+    "completion.acc@1"
+  ],
+  "n_seeds_compared": 0,
+  "min_seeds": 5,
+  "win_threshold": 4,
+  "wins_retrieval.recall@5": 0,
+  "wins_completion.acc@1": 0,
+  "verdict": "incomplete",
+  "per_seed": []
+}
