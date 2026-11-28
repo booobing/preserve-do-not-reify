@@ -18,26 +18,27 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "outputs" / "hnn_ontology_encoder_v2"
+# Since manuscript revision 4 (2026-11-27) the paper reports the RTX 5070 rerun (docs/paper1-rtx5070-results.md).
+OUT = ROOT / "results" / "paper1_rtx5070" / "hnn_ontology_encoder_v2"
 
 # factor -> (metric key in summary, arm -> expected mean, tolerance)
-# Values are the ones docs/hnn-ontology-encoder-v2-results.md prints in its tables.
+# Values are the ones the manuscript prints in its Study 1 table (from docs/paper1-rtx5070-results.md).
 EXPECTED: dict[str, dict[str, dict[str, float]]] = {
     "v1_baseline": {
-        "retrieval.recall@5": {"hyper": 0.863, "reified_binary": 0.670},
-        "completion.acc@1": {"hyper": 0.502, "reified_binary": 0.424},
+        "retrieval.recall@5": {"hyper": 0.863, "reified_binary": 0.677},
+        "completion.acc@1": {"hyper": 0.502, "reified_binary": 0.442},
     },
     "v2a_inductive": {
-        "retrieval.recall@5": {"hyper": 0.870, "reified_binary": 0.723},
-        "completion.acc@1": {"hyper": 0.310, "reified_binary": 0.212},
+        "retrieval.recall@5": {"hyper": 0.870, "reified_binary": 0.721},
+        "completion.acc@1": {"hyper": 0.310, "reified_binary": 0.190},
     },
     "v2b_head": {
-        "retrieval.recall@5": {"hyper": 0.863, "reified_binary": 0.699},
-        "completion.acc@1": {"hyper": 0.502, "reified_binary": 0.403},
+        "retrieval.recall@5": {"hyper": 0.863, "reified_binary": 0.703},
+        "completion.acc@1": {"hyper": 0.502, "reified_binary": 0.415},
     },
     "v2c_text": {
-        "retrieval.recall@5": {"hyper": 0.846, "reified_binary": 0.585, "flat_text": 0.897},
-        "completion.acc@1": {"hyper": 0.405, "reified_binary": 0.251, "flat_text": 0.236},
+        "retrieval.recall@5": {"hyper": 0.846, "reified_binary": 0.612, "flat_text": 0.897},
+        "completion.acc@1": {"hyper": 0.405, "reified_binary": 0.256, "flat_text": 0.234},
     },
     "v2d_real": {
         "completion.mrr": {"hyper": 0.147, "reified_binary": 0.118},
@@ -45,18 +46,19 @@ EXPECTED: dict[str, dict[str, dict[str, float]]] = {
     },
     # charter-hnn-ontology-encoder-v2e: the control here is the deep steelman, not reified_binary.
     "v2e_depth_parity": {
-        "retrieval.recall@5": {"hyper": 0.863, "reified_binary_deep": 0.672},
-        "completion.acc@1": {"hyper": 0.502, "reified_binary_deep": 0.400},
+        "retrieval.recall@5": {"hyper": 0.863, "reified_binary_deep": 0.621},
+        "completion.acc@1": {"hyper": 0.502, "reified_binary_deep": 0.381},
     },
     "v2_combined": {
-        "retrieval.recall@5": {"hyper": 0.815, "reified_binary": 0.605},
-        "completion.acc@1": {"hyper": 0.234, "reified_binary": 0.178},
+        "retrieval.recall@5": {"hyper": 0.815, "reified_binary": 0.583},
+        "completion.acc@1": {"hyper": 0.234, "reified_binary": 0.169},
     },
 }
 
-# The claim the whole paper rests on: hyper beats reified_binary on both pre-registered metrics,
-# in every factor, on all five seeds.
+# The claim the paper rests on: hyper beats its control on both pre-registered metrics on all five seeds in
+# every judged factor. The report-only v2_combined wins completion on 4 of 5 seeds in the RTX 5070 rerun.
 JUDGED_FACTORS = tuple(EXPECTED)
+EXPECTED_WINS = {("v2_combined", "completion.acc@1"): 4}  # every other factor x metric: 5
 TOLERANCE = 0.0015  # the report prints three decimals
 
 
@@ -95,8 +97,9 @@ def main() -> int:
                             f"{judgment.get('proposal')} vs {judgment.get('control')}")
         for metric in judgment.get("metrics", []):
             wins = judgment.get(f"wins_{metric}")
-            if wins != 5:
-                problems.append(f"{factor}: wins_{metric} = {wins}, report says 5/5")
+            expected_wins = EXPECTED_WINS.get((factor, metric), 5)
+            if wins != expected_wins:
+                problems.append(f"{factor}: wins_{metric} = {wins}, report says {expected_wins}/5")
             checked += 1
 
         for metric, per_arm in metrics.items():

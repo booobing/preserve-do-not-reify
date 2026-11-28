@@ -1,0 +1,83 @@
+{
+  "rule": "charter-hnn-ontology-encoder-v2 §7 (v2_combined)",
+  "factor": "v2_combined",
+  "proposal": "hyper",
+  "control": "reified_binary",
+  "metrics": [
+    "retrieval.recall@5",
+    "completion.acc@1"
+  ],
+  "n_seeds_compared": 5,
+  "min_seeds": 5,
+  "win_threshold": 4,
+  "wins_retrieval.recall@5": 5,
+  "wins_completion.acc@1": 4,
+  "verdict": "success",
+  "per_seed": [
+    {
+      "seed": 1,
+      "retrieval.recall@5": [
+        0.8034188151359558,
+        0.5897436141967773
+      ],
+      "completion.acc@1": [
+        0.2457627118644068,
+        0.1694915254237288
+      ],
+      "win_retrieval.recall@5": true,
+      "win_completion.acc@1": true
+    },
+    {
+      "seed": 2,
+      "retrieval.recall@5": [
+        0.829059898853302,
+        0.6410256624221802
+      ],
+      "completion.acc@1": [
+        0.2288135593220339,
+        0.15254237288135594
+      ],
+      "win_retrieval.recall@5": true,
+      "win_completion.acc@1": true
+    },
+    {
+      "seed": 3,
+      "retrieval.recall@5": [
+        0.9059829711914062,
+        0.504273533821106
+      ],
+      "completion.acc@1": [
+        0.211864406779661,
+        0.17796610169491525
+      ],
+      "win_retrieval.recall@5": true,
+      "win_completion.acc@1": true
+    },
+    {
+      "seed": 4,
+      "retrieval.recall@5": [
+        0.7008547186851501,
+        0.632478654384613
+      ],
+      "completion.acc@1": [
+        0.19491525423728814,
+        0.2033898305084746
+      ],
+      "win_retrieval.recall@5": true,
+      "win_completion.acc@1": false
+    },
+    {
+      "seed": 5,
+      "retrieval.recall@5": [
+        0.8376069068908691,
+        0.5470085740089417
+      ],
+      "completion.acc@1": [
+        0.288135593220339,
+        0.1440677966101695
+      ],
+      "win_retrieval.recall@5": true,
+      "win_completion.acc@1": true
+    }
+  ]
+}

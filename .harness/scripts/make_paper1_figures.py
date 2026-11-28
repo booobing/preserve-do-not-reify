@@ -12,11 +12,15 @@ Style follows .harness/scripts/make_learning_curve_figure.py: Okabe-Ito (CVD-saf
 carried by colour AND hatch AND direct labels, never colour alone. English labels because the
 figures ship with an English abstract and Korean glyphs do not render reliably in DejaVu Sans.
 
+Manuscript figures (revision 4 reports the RTX 5070 rerun):
+    uv run --frozen python .harness/scripts/make_paper1_figures.py --root results/paper1_rtx5070 --out outputs/hnn_ontology_figures_rtx5070
+Defaults (--root outputs, --out outputs/hnn_ontology_figures) redraw the first-run (RTX 3060 Ti) figures:
     uv run --frozen python .harness/scripts/make_paper1_figures.py
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import statistics as st
 import sys
@@ -52,6 +56,12 @@ def seed_values(factor: str, arm: str, group: str, key: str) -> list[float]:
     for path in sorted(glob(str(ENC / factor / arm / "seed_*" / "summary.json"))):
         out.append(float(json.loads(Path(path).read_text(encoding="utf-8"))[group][key]))
     return out
+
+
+def wins(factor: str, metric: str) -> str:
+    """Seeds won by hyper on one metric, read from the factor's judgment (e.g. '4/5')."""
+    judgment = json.loads((ENC / factor / "judgment.json").read_text(encoding="utf-8"))
+    return f"{judgment[f'wins_{metric}']}/{judgment['n_seeds_compared']}"
 
 
 def style() -> None:
@@ -134,6 +144,7 @@ def figure2() -> None:
     # ---- left panel: synthetic world, completion acc@1
     ax = axes[0]
     width = 0.34
+    gaps = []
     for i, (factor, _label, control) in enumerate(SYNTH):
         h = seed_values(factor, "hyper", "completion", "acc@1")
         c = seed_values(factor, control, "completion", "acc@1")
@@ -147,9 +158,11 @@ def figure2() -> None:
                color=ORANGE, edgecolor="black", linewidth=0.6, hatch="//",
                label="reified (resolve)" if i == 0 else None)
         top = max(hm + st.stdev(h), cm + st.stdev(c))
-        ax.annotate(f"+{hm - cm:.3f}", xy=(i, top + 0.022), ha="center",
+        gaps.append(hm - cm)
+        ax.annotate(f"{hm - cm:+.3f}", xy=(i, top + 0.022), ha="center",
                     fontsize=9.2, fontweight="bold", color=GREEN)
-        ax.annotate("5/5", xy=(i, top + 0.062), ha="center", fontsize=8.0, color=GREY)
+        ax.annotate(wins(factor, "completion.acc@1"), xy=(i, top + 0.062), ha="center",
+                    fontsize=8.0, color=GREY)
     ax.set_xticks(range(len(SYNTH)))
     ax.set_xticklabels([lab for _, lab, _ in SYNTH], fontsize=8.4)
     ax.set_ylabel("completion acc@1  (5-seed mean ±1 std)", fontsize=10.5)
@@ -170,9 +183,10 @@ def figure2() -> None:
     ax.bar(width / 2, cm, width, yerr=st.stdev(c), capsize=3, color=ORANGE,
            edgecolor="black", linewidth=0.6, hatch="//")
     top = max(hm + st.stdev(h), cm + st.stdev(c))
-    ax.annotate(f"+{hm - cm:.3f}", xy=(0, top + 0.006), ha="center", fontsize=9.2,
+    ax.annotate(f"{hm - cm:+.3f}", xy=(0, top + 0.006), ha="center", fontsize=9.2,
                 fontweight="bold", color=GREEN)
-    ax.annotate("5/5", xy=(0, top + 0.014), ha="center", fontsize=8.0, color=GREY)
+    ax.annotate(wins("v2d_real", "completion.mrr"), xy=(0, top + 0.014), ha="center",
+                fontsize=8.0, color=GREY)
     ax.set_xticks([0])
     ax.set_xticklabels(["D. real data\n(WD50K_100)"], fontsize=8.4)
     ax.set_ylabel("completion MRR", fontsize=10.5)
@@ -185,12 +199,12 @@ def figure2() -> None:
     fig.suptitle("Preserving the fact wins n-ary completion under every pre-registered control",
                  fontsize=13.5, fontweight="bold", x=0.008, ha="left", y=0.99)
     fig.text(0.008, 0.012,
-             "Green = gap (hyper minus control). '5/5' = seeds in which hyper won this metric; the "
+             "Green = gap (hyper minus control). 'n/5' = seeds in which hyper won this metric; the "
              "pre-registered rule required >=4/5 on both judged metrics.\n"
              "The steelman column gives the control four layers and 14% more parameters. Absolute "
              "accuracy falls sharply as controls are added; the gap persists in every condition\n"
-             "(+0.056 to +0.154) but is smallest when all three are applied at once, and it is not "
-             "monotonic in the number of controls.",
+             + (f"({min(gaps):+.3f} to {max(gaps):+.3f}) " if gaps else "")
+             + "and is not monotonic in the number of controls.",
              fontsize=7.8, color=GREY, ha="left")
     fig.tight_layout(rect=(0, 0.06, 1, 0.955))
     save(fig, "paper1_fig2_gap_across_controls")
@@ -247,7 +261,7 @@ def figure3() -> None:
                     fontsize=9.5, color=colour, fontweight="bold")
         ends.append((ys[1], f"{ys[1]:.3f}  {label}", colour))
 
-    # hyper and reified_binary land 0.012 apart on the right, so their two-line labels overlap
+    # hyper and reified_binary land about 0.01 apart on the right, so their two-line labels overlap
     # unless they are pushed apart. Leader lines keep each label attached to its own endpoint.
     for y, text, colour in spread(ends, min_sep=0.075):
         anchor = float(text.split()[0])
@@ -284,7 +298,7 @@ def figure3() -> None:
     ax.grid(axis="y", alpha=0.25, linewidth=0.6)
     ax.set_axisbelow(True)
 
-    fig.suptitle("Retrieval belongs to text; choosing the participant belongs to the hypergraph",
+    fig.suptitle("Retrieval belongs to text; choosing the participant belongs to graph structure",
                  fontsize=13.5, fontweight="bold", x=0.008, ha="left", y=0.99)
     fig.text(0.008, 0.012,
              "Diagnostic, not a judged comparison: 3 seeds, ties broken by argmax, so it is more "
@@ -297,7 +311,18 @@ def figure3() -> None:
     save(fig, "paper1_fig3_opposite_strengths")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    global ENC, SPLIT, OUT
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", default=str(ROOT / "outputs"),
+                        help="tree with hnn_ontology_encoder_v2/ and hnn_ontology_representation_split/ "
+                             "(default: the stored runs in outputs/)")
+    parser.add_argument("--out", default=str(OUT), help="figure folder")
+    args = parser.parse_args(argv)
+    root = Path(args.root)
+    ENC = root / "hnn_ontology_encoder_v2"
+    SPLIT = root / "hnn_ontology_representation_split" / "summary.json"
+    OUT = Path(args.out)
     style()
     figure1()
     figure2()

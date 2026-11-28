@@ -1,11 +1,12 @@
 % Paper 1 manuscript: preserving n-ary facts as hyperedges vs reifying them.
-% Sources of every number: docs/hnn-ontology-encoder-v2-results.md, docs/hnn-ontology-paper1-draft-en.md (statistics),
-% docs/stare-input-representation-v1-results.md, docs/stare-native-encoder-v1-results.md,
-% docs/related-work-hkg-comparison.md, docs/hahe-same-harness-v1-results.md. Checked by .harness/scripts/check_paper1_manuscript_numbers.py.
+% Sources of every number: docs/paper1-rtx5070-results.md (all run results, generated from results/paper1_rtx5070/),
+% docs/related-work-hkg-comparison.md (published values). Checked by .harness/scripts/check_paper1_manuscript_numbers.py.
 % Build: .harness/scripts/build_paper1_manuscript.sh
 % Revision 2 (2026-10-28): claims audited sentence by sentence against the sources (8 must-fix, 15 should-fix, 10 minor applied).
 % Revision 3 (2026-11-01): HAHE run on the same pipeline and judged against our encoder (charter-hahe-same-harness-v1).
 % 2026-11-04: data availability points to the public reproduction repository github.com/booobing/preserve-do-not-reify.
+% Revision 4 (2026-11-27): every run result replaced by the from-scratch rerun on one RTX 5070 (docs/charter.md, same date);
+%   the Study 2 pilot and the language-model attempt were not rerun and are marked as earlier runs.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -22,7 +23,7 @@
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{setspace}
 \usepackage{placeins}
-\graphicspath{{../../outputs/hnn_ontology_figures/}}
+\graphicspath{{../../outputs/hnn_ontology_figures_rtx5070/}}
 \setstretch{1.12}
 \newcommand{\hyper}{\textsf{preserve}}
 \newcommand{\reif}{\textsf{reify}}
@@ -30,13 +31,13 @@
 
 \title{Preserve, Do Not Reify: Controlled Evidence for Keeping\\N-ary Facts Whole in Knowledge Graph Completion}
 \author{[Author names]\\[2pt]\small [Affiliation, Department, City, Country]\\\small [Corresponding author e-mail]}
-\date{Manuscript draft, 4 November 2026}
+\date{Manuscript draft, 27 November 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Knowledge graphs store many facts with more than two participants, and the standard way to write them down---RDF n-ary patterns, Wikidata qualifiers---\emph{reifies} each fact into an intermediate node joined to its participants by binary edges. Hyper-relational completion models instead keep the fact whole, but prior comparisons either changed the model together with the representation or, when they held the model fixed, did not use the standard reification as the control. We hold the model fixed and change only the representation. Across three studies, nine pre-registered judged comparisons and one condition pre-specified as report-only all favoured the representation that keeps the fact whole, on all five seeds. Study~1 uses one role-aware hypergraph encoder fed either hyperedges or the reified graph, under conditions that include an inductive protocol, a matched output head, a frozen sentence encoder, real Wikidata facts and a reified control with twice the depth. Study~2 leaves the public StarE code unmodified, runs its standard protocol on WD50K(100) and swaps only the graph its encoder sees; the native graph reaches test MRR 0.6553, reproducing the published 0.654, against 0.6485 for the reified graph. Study~3 places our encoder inside the same pipeline: preserving reaches 0.6648, reifying 0.6561 and removing qualifiers from the encoder 0.6519. At the standard budget the gaps are small (0.007--0.013 MRR) but never reverse. With StarE's encoder, however, the reified graph learns faster---a 76-epoch pilot had it ahead by 0.098 MRR---so short-budget comparisons can report the opposite order. We claim neither state-of-the-art accuracy---HAHE's public code, run on the identical pipeline, beats our encoder on all five seeds (0.6784 vs.\ 0.6648)---nor any retrieval benefit; under a frozen sentence encoder, a structure-free text baseline retrieves facts better than every structured variant.
+Knowledge graphs store many facts with more than two participants, and the standard way to write them down---RDF n-ary patterns, Wikidata qualifiers---\emph{reifies} each fact into an intermediate node joined to its participants by binary edges. Hyper-relational completion models instead keep the fact whole, but prior comparisons either changed the model together with the representation or, when they held the model fixed, did not use the standard reification as the control. We hold the model fixed and change only the representation. Across three studies, all nine pre-registered judged comparisons favoured the representation that keeps the fact whole on all five seeds, and a condition pre-specified as report-only favoured it on five seeds for retrieval and four for completion. Study~1 uses one role-aware hypergraph encoder fed either hyperedges or the reified graph, under conditions that include an inductive protocol, a matched output head, a frozen sentence encoder, real Wikidata facts and a reified control with twice the depth. Study~2 leaves the public StarE code unmodified, runs its standard protocol on WD50K(100) and swaps only the graph its encoder sees; the native graph reaches test MRR 0.6541, reproducing the published 0.654, against 0.6468 for the reified graph. Study~3 places our encoder inside the same pipeline: preserving reaches 0.6632, reifying 0.6555 and removing qualifiers from the encoder 0.6522. At the standard budget the gaps are small (0.007--0.011 MRR) but never reverse. With StarE's encoder, however, the reified graph learns faster---a 76-epoch pilot had it ahead by 0.098 MRR---so short-budget comparisons can report the opposite order. We claim neither state-of-the-art accuracy---HAHE's public code, run on the identical pipeline, beats our encoder on all five seeds (0.6772 vs.\ 0.6632)---nor any retrieval benefit; under a frozen sentence encoder, a structure-free text baseline retrieves facts better than every structured variant.
 \end{abstract}
 
 \noindent\textbf{Keywords:} N-ary knowledge graph completion; hyper-relational knowledge graph; reification; hypergraph neural network; link prediction; controlled comparison
@@ -59,9 +60,9 @@ To place the encoder among published models, we also run HAHE's public code \cit
 
 Our contributions are as follows.
 \begin{enumerate}
-\item A controlled comparison in which the representation is the only intended difference. Nine two-arm comparisons were judged by a rule fixed before the runs, and all nine---together with the report-only combined condition---favoured the unreified representation (a hyperedge in Studies~1 and~3, StarE's qualifier-carrying edge in Study~2) on 5 of 5 seeds.
-\item Replication outside our own code and protocol. The direction holds on an external backbone whose published number we reproduce (0.6553 vs.\ 0.654), and for our encoder under the same standard protocol.
-\item A budget effect that can flip conclusions. With StarE's encoder the reified graph learns faster early in training: a 76-epoch pilot had it ahead by 0.098 MRR, and in the full runs it leads at most evaluation points before epoch 120. Comparisons run on short budgets can therefore report the opposite of the converged order.
+\item A controlled comparison in which the representation is the only intended difference. Nine two-arm comparisons were judged by a rule fixed before the runs, and all nine favoured the unreified representation (a hyperedge in Studies~1 and~3, StarE's qualifier-carrying edge in Study~2) on 5 of 5 seeds; the report-only combined condition favoured it on 5 of 5 seeds for retrieval and 4 of 5 for completion.
+\item Replication outside our own code and protocol. The direction holds on an external backbone whose published number we reproduce (0.6541 vs.\ 0.654), and for our encoder under the same standard protocol.
+\item A budget effect that can flip conclusions. With StarE's encoder the reified graph learns faster early in training: a 76-epoch pilot had it ahead by 0.098 MRR, and in the full runs it leads at most evaluation points before epoch 130. Comparisons run on short budgets can therefore report the opposite of the converged order.
 \item An honest position in the literature. On WD50K(100) our encoder sits at the level of StarE, below HAHE when we run HAHE's public code on the identical pipeline (5 of 5 seeds), and far below GLoRE; we report where a structure-free text encoder beats every structured variant, and where an attempt to carry the advantage into a language model failed.
 \end{enumerate}
 
@@ -154,37 +155,38 @@ Training follows HAHE's published WD50K recipe without tuning (hidden size 256, 
 
 A seed is won by the arm that is strictly better on it; ties count for nobody. An arm wins a comparison only if it wins \emph{both} judged metrics on at least 4 of 5 seeds; otherwise the result is ``no consistent order''. In Study~1 the rule was one-sided (does \hyper\ beat \reif?). In Studies~2 and~3 and in the HAHE comparison it was two-sided; our predictions, recorded before the runs, favoured \reif\ in Study~2 (55\%), \hyper\ in Study~3 (60\%) and HAHE over our encoder (50\%, against 30\% for no consistent order). Arms, metrics, budgets and seeds were never changed after results were seen.
 
-The plans were written in versioned documents (``charters''). How far an outsider can verify their timing differs by study, and none of them sits on a third-party registry. Study~1's baseline plan was committed together with its result, and the v2 charter covering conditions A--D and the combined condition was committed before those conditions were implemented (commit \texttt{c054b59d5}, 20 August 2026; results 22 August), after the baseline's direction was known. The depth condition's charter is dated before its run but was first committed together with its results. For Study~2, the judged-run rule entered the repository's event log before the first judged run finished and was committed with the results; for Study~3 and for the HAHE comparison of Section~\ref{sec:position}, the charter and event-log entries precede the runs and are committed with the results. The statistical tests of Section~\ref{sec:study1} were planned after the Study~1 verdicts but committed before any test statistic was computed (commit \texttt{24b2e1f71}).
+The plans were written in versioned documents (``charters''). How far an outsider can verify their timing differs by study, and none of them sits on a third-party registry. Study~1's baseline plan was committed together with its result, and the v2 charter covering conditions A--D and the combined condition was committed before those conditions were implemented (commit \texttt{c054b59d5}, 20 August 2026; results 22 August), after the baseline's direction was known. The depth condition's charter is dated before its run but was first committed together with its results. For Study~2, the judged-run rule entered the repository's event log before the first judged run finished and was committed with the results; for Study~3 and for the HAHE comparison of Section~\ref{sec:position}, the charter and event-log entries precede the runs and are committed with the results. The statistical tests of Section~\ref{sec:study1} were planned after the Study~1 verdicts but committed before any test statistic was computed (commit \texttt{24b2e1f71}). The dates above refer to the first runs of each study, made on another GPU; the runs reported here repeat all of them from scratch under the same frozen plans and reached the same verdicts.
 
 Beyond the rule we report seed-paired differences with 95\% confidence intervals and two-sided $t$-tests (4 degrees of freedom), and an exact sign-flip test. Table~\ref{tab:stats} reports $\hyper - \text{control}$, so positive values favour \hyper; Table~\ref{tab:std} reports $\text{control} - \hyper$, so negative values favour \hyper. With five seeds the smallest attainable sign-flip $p$ is $2/32 = 0.0625$, so that test confirms only that all seeds agree in direction. Reporting seed variation follows \citet{bouthillier2021variance}.
 
 \subsection{Implementation}
+\label{sec:implementation}
 
-All runs used one 8~GB RTX~3060~Ti. Study~1 ran in PyTorch's deterministic mode. Studies~2 and~3 use StarE at commit \texttt{b294b9e2} with PyTorch~2.10 and PyTorch Geometric~2.6.1; the three \texttt{torch\_scatter} functions StarE uses are replaced by native PyTorch equivalents, checked against explicit loops. To avoid hardware resets under sustained load, the runs idle the GPU for 150~ms after each optimiser step and checkpoint every five epochs; the idle time does not change the computation. One Study~3 run (\reif, seed~1) was resumed from its epoch-30 checkpoint after a machine reset. The HAHE runs use the same schedule and also checkpoint the optimiser, learning-rate schedule, random-number and data-shuffling states; two of them were resumed, one after an application restart and one after a machine reset, and in both the training loss of the first resumed epoch matched the value recorded before the interruption.
+All runs of the three studies and of the HAHE comparison used one 12~GB RTX~5070 and were started from scratch by the driver in the public repository; the Study~2 pilot (Section~\ref{sec:study2}) and the language-model attempt (Section~\ref{sec:discussion}) ran earlier on an 8~GB RTX~3060~Ti. Study~1 ran in PyTorch's deterministic mode. Studies~2 and~3 use StarE at commit \texttt{b294b9e2} with PyTorch~2.10 and PyTorch Geometric~2.6.1; the three \texttt{torch\_scatter} functions StarE uses are replaced by native PyTorch equivalents, checked against explicit loops. The runs checkpoint every five epochs; the HAHE runs also checkpoint the optimiser, learning-rate schedule, random-number and data-shuffling states. One Study~2 run (native graph, seed~3) was interrupted and resumed from its epoch-375 checkpoint.
 
 \section{Results}
 
 \subsection{Study 1: one encoder, seven conditions}
 \label{sec:study1}
 
-Table~\ref{tab:study1} lists the seven conditions. A, B and C each change one thing relative to the baseline. D uses real data under the inductive protocol with the matched head. The depth condition changes only depth relative to B, and the report-only combined condition applies A, B and C together. \hyper\ won both metrics on 5 of 5 seeds in every condition (Figure~\ref{fig:gap}).
+Table~\ref{tab:study1} lists the seven conditions. A, B and C each change one thing relative to the baseline. D uses real data under the inductive protocol with the matched head. The depth condition changes only depth relative to B, and the report-only combined condition applies A, B and C together. \hyper\ won both metrics on 5 of 5 seeds in every judged condition; in the report-only combined condition it won retrieval on 5 and completion on 4 of 5 seeds (Figure~\ref{fig:gap}).
 
 \begin{table}[t]
 \centering
-\caption{Study 1. Means over five seeds; the control is \reif\ in every row (its four-layer variant in the last row). In every condition \hyper\ wins both metrics on 5/5 seeds.}
+\caption{Study 1. Means over five seeds; the control is \reif\ in every row (its four-layer variant in the last row). \hyper\ wins both metrics on 5/5 seeds in every condition except A+B+C, where it wins acc@1 on 4/5.}
 \label{tab:study1}
 \footnotesize
 \begin{tabular}{@{}lp{4.4cm}lcc@{}}
 \toprule
 Condition & What is controlled & Metrics & \hyper & control \\
 \midrule
-Baseline & --- & recall@5 / acc@1 & \textbf{0.863 / 0.502} & 0.670 / 0.424 \\
-A: inductive & evaluated facts' structure removed from training & recall@5 / acc@1 & \textbf{0.870 / 0.310} & 0.723 / 0.212 \\
-B: head parity & control reads through the same output head & recall@5 / acc@1 & \textbf{0.863 / 0.502} & 0.699 / 0.403 \\
-C: frozen text & frozen multilingual sentence encoder & recall@5 / acc@1 & \textbf{0.846 / 0.405} & 0.585 / 0.251 \\
+Baseline & --- & recall@5 / acc@1 & \textbf{0.863 / 0.502} & 0.677 / 0.442 \\
+A: inductive & evaluated facts' structure removed from training & recall@5 / acc@1 & \textbf{0.870 / 0.310} & 0.721 / 0.190 \\
+B: head parity & control reads through the same output head & recall@5 / acc@1 & \textbf{0.863 / 0.502} & 0.703 / 0.415 \\
+C: frozen text & frozen multilingual sentence encoder & recall@5 / acc@1 & \textbf{0.846 / 0.405} & 0.612 / 0.256 \\
 D: real data & WD50K(100), inductive, matched head & MRR / Hits@10 & \textbf{0.147 / 0.289} & 0.118 / 0.215 \\
-A+B+C (reported) & three synthetic controls together; pre-specified as report-only & recall@5 / acc@1 & \textbf{0.815 / 0.234} & 0.605 / 0.178 \\
-Depth + parity & control has 4 layers, +14\% parameters, matched head & recall@5 / acc@1 & \textbf{0.863 / 0.502} & 0.672 / 0.400 \\
+A+B+C (reported) & three synthetic controls together; pre-specified as report-only & recall@5 / acc@1 & \textbf{0.815 / 0.234} & 0.583 / 0.169 \\
+Depth + parity & control has 4 layers, +14\% parameters, matched head & recall@5 / acc@1 & \textbf{0.863 / 0.502} & 0.621 / 0.381 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -192,13 +194,13 @@ Depth + parity & control has 4 layers, +14\% parameters, matched head & recall@5
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\linewidth]{paper1_fig2_gap_across_controls.pdf}
-\caption{Study 1: completion per condition (mean over five seeds, $\pm$1 s.d.). Absolute accuracy falls as controls are added, but a gap remains in every condition (+0.056 to +0.154). The right panel is WD50K(100) with MRR, on its own axis.}
+\caption{Study 1: completion per condition (mean over five seeds, $\pm$1 s.d.). Absolute accuracy falls as controls are added, but a gap remains in every condition (+0.059 to +0.149). The right panel is WD50K(100) with MRR, on its own axis.}
 \label{fig:gap}
 \end{figure}
 
-Three readings follow. First, the controls make the task harder: completion accuracy falls from 0.502 to 0.310 under the inductive protocol and to 0.234 with three controls. Second, the gap does not shrink with it; under the inductive protocol it grows from +0.078 to +0.098. Third, two alternative explanations fail in this synthetic setting. Matching the control's output head raised its retrieval slightly and lowered its completion, leaving the gap in place. Giving the control twice the layers and 14\% more parameters, together with the matched head, \emph{widened} the completion gap from +0.098 to +0.102; the charter had fixed, before the run, that a reduction below 25\% would mean depth does not explain the gap. Depth alone (without head parity) narrowed it by only 9\% (+0.078 to +0.071).
+Three readings follow. First, the controls make the task harder: completion accuracy falls from 0.502 to 0.310 under the inductive protocol and to 0.234 with three controls. Second, the gap does not shrink with it; under the inductive protocol it grows from +0.059 to +0.120. Third, two alternative explanations fail in this synthetic setting. Matching the control's output head raised its retrieval slightly and lowered its completion, leaving the gap in place. Giving the control twice the layers and 14\% more parameters, together with the matched head, \emph{widened} the completion gap from +0.086 to +0.120; the charter had fixed, before the run, that a reduction below 25\% would mean depth does not explain the gap.
 
-Table~\ref{tab:stats} gives the seed-paired tests. All 14 pairs remain significant after Holm correction \citep{holm1979}, and all have sign-flip $p = 0.0625$. Two are borderline: completion under A+B+C (confidence interval lower bound +0.003) and retrieval under C (Holm $p = 0.043$, wide interval). In the hardest condition the direction is consistent but the size cannot be distinguished from values near zero, and we rest no claim on it.
+Table~\ref{tab:stats} gives the seed-paired tests. Ten of the 14 pairs remain significant after Holm correction \citep{holm1979}. The other four are retrieval under B and under C (Holm $p = 0.070$ each) and both metrics under A+B+C ($p = 0.055$ and $0.070$); all four differences are positive. Thirteen pairs have sign-flip $p = 0.0625$, the smallest attainable; completion under A+B+C, won on four of five seeds, has $p = 0.125$, and its confidence interval includes zero. In the hardest condition the direction holds on four of five seeds, the size cannot be distinguished from zero, and we rest no claim on it.
 
 \begin{table}[t]
 \centering
@@ -209,29 +211,30 @@ Table~\ref{tab:stats} gives the seed-paired tests. All 14 pairs remain significa
 \toprule
 Condition & Metric & Mean difference [95\% CI] & $t(4)$ & $p$ (Holm) & $d_z$ \\
 \midrule
-Baseline & recall@5 & +0.193 [+0.121, +0.265] & 7.43 & 0.016 & 3.32 \\
-Baseline & acc@1 & +0.078 [+0.046, +0.110] & 6.78 & 0.020 & 3.03 \\
-A: inductive & recall@5 & +0.147 [+0.100, +0.194] & 8.67 & 0.010 & 3.88 \\
-A: inductive & acc@1 & +0.098 [+0.058, +0.139] & 6.74 & 0.020 & 3.02 \\
-B: head parity & recall@5 & +0.164 [+0.095, +0.233] & 6.57 & 0.020 & 2.94 \\
-B: head parity & acc@1 & +0.098 [+0.079, +0.117] & 14.28 & 0.002 & 6.39 \\
-C: frozen text & recall@5 & +0.262 [+0.064, +0.459] & 3.67 & 0.043 & 1.64 \\
-C: frozen text & acc@1 & +0.154 [+0.127, +0.181] & 15.72 & 0.001 & 7.03 \\
-D: real data & MRR & +0.029 [+0.022, +0.036] & 11.97 & 0.003 & 5.35 \\
+Baseline & recall@5 & +0.186 [+0.129, +0.244] & 9.02 & 0.009 & 4.03 \\
+Baseline & acc@1 & +0.059 [+0.040, +0.079] & 8.37 & 0.011 & 3.74 \\
+A: inductive & recall@5 & +0.149 [+0.084, +0.214] & 6.37 & 0.019 & 2.85 \\
+A: inductive & acc@1 & +0.120 [+0.074, +0.166] & 7.25 & 0.015 & 3.24 \\
+B: head parity & recall@5 & +0.161 [+0.036, +0.286] & 3.57 & 0.070 & 1.60 \\
+B: head parity & acc@1 & +0.086 [+0.058, +0.115] & 8.50 & 0.011 & 3.80 \\
+C: frozen text & recall@5 & +0.234 [+0.028, +0.440] & 3.16 & 0.070 & 1.41 \\
+C: frozen text & acc@1 & +0.149 [+0.114, +0.185] & 11.71 & 0.004 & 5.24 \\
+D: real data & MRR & +0.029 [+0.022, +0.036] & 11.98 & 0.004 & 5.36 \\
 D: real data & Hits@10 & +0.074 [+0.065, +0.083] & 22.26 & $<$0.001 & 9.96 \\
-A+B+C & recall@5 & +0.210 [+0.089, +0.332] & 4.80 & 0.033 & 2.15 \\
-A+B+C & acc@1 & +0.056 [+0.003, +0.109] & 2.93 & 0.043 & 1.31 \\
-Depth + parity & recall@5 & +0.191 [+0.101, +0.282] & 5.89 & 0.021 & 2.63 \\
-Depth + parity & acc@1 & +0.102 [+0.044, +0.160] & 4.86 & 0.033 & 2.17 \\
+A+B+C & recall@5 & +0.232 [+0.079, +0.386] & 4.20 & 0.055 & 1.88 \\
+A+B+C & acc@1 & +0.064 [$-$0.006, +0.135] & 2.54 & 0.070 & 1.14 \\
+Depth + parity & recall@5 & +0.243 [+0.117, +0.368] & 5.36 & 0.029 & 2.40 \\
+Depth + parity & acc@1 & +0.120 [+0.073, +0.168] & 7.06 & 0.015 & 3.16 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Study 2: an external encoder with unmodified code}
+\label{sec:study2}
 
-Table~\ref{tab:std} (upper block) gives the result. StarE's native graph beat the reified graph on both metrics on 5 of 5 seeds: test MRR 0.6553 vs.\ 0.6485, paired difference $-0.0068$ (95\% CI $-0.0104$ to $-0.0031$, $p = 0.0067$), and Hits@10 0.7766 vs.\ 0.7708 ($-0.0058$, CI $-0.0073$ to $-0.0043$). The native arm reproduces the published 0.654 \citep{galkin2020stare} to within 0.002, so the port is faithful.
+Table~\ref{tab:std} (upper block) gives the result. StarE's native graph beat the reified graph on both metrics on 5 of 5 seeds: test MRR 0.6541 vs.\ 0.6468, paired difference $-0.0073$ (95\% CI $-0.0095$ to $-0.0051$, $p = 0.0008$), and Hits@10 0.7768 vs.\ 0.7711 ($-0.0057$, CI $-0.0088$ to $-0.0025$). The native arm reproduces the published 0.654 \citep{galkin2020stare} to within 0.001, so the port is faithful.
 
-The learning curves (Figure~\ref{fig:curves}a) show why the budget matters. Averaged over seeds, the reified graph leads at epochs 10--20 and again from epoch 60 to epoch 110, by about 0.09 MRR at 70--80 epochs; the native graph leads briefly at 30--50 epochs and then from epoch 120 to the end. A pilot planned before the judged runs (one seed, 76 epochs, training graph only, validation set) had recorded the reified graph ahead at 0.434 vs.\ 0.336---the opposite of the converged verdict. We report both because both are true at their budgets.
+The learning curves (Figure~\ref{fig:curves}a) show why the budget matters. Averaged over seeds, the reified graph leads at epochs 10--20 and again from epoch 60 to epoch 120, by 0.10 and 0.09 MRR at 70 and 80 epochs; the native graph leads briefly at 30--50 epochs and then from epoch 130 to the end. A pilot planned before the judged runs (one seed, 76 epochs, training graph only, validation set) had recorded the reified graph ahead at 0.434 vs.\ 0.336---the opposite of the converged verdict. We report both because both are true at their budgets.
 
 \begin{table}[t]
 \centering
@@ -242,17 +245,17 @@ The learning curves (Figure~\ref{fig:curves}a) show why the budget matters. Aver
 \toprule
 & Arm & MRR & Hits@1 & Hits@10 & Seeds won \\
 \midrule
-\multirow{2}{*}{Study 2 (StarE)} & native graph & \textbf{0.6553 $\pm$ 0.0013} & \textbf{0.5891} & \textbf{0.7766} & 5/5, 5/5 \\
-& \reif & 0.6485 $\pm$ 0.0021 & 0.5809 & 0.7708 & --- \\
+\multirow{2}{*}{Study 2 (StarE)} & native graph & \textbf{0.6541 $\pm$ 0.0011} & \textbf{0.5869} & \textbf{0.7768} & 5/5, 5/5 \\
+& \reif & 0.6468 $\pm$ 0.0020 & 0.5792 & 0.7711 & --- \\
 \midrule
-\multirow{3}{*}{Study 3 (ours)} & \hyper & \textbf{0.6648 $\pm$ 0.0026} & \textbf{0.6025} & \textbf{0.7777} & 5/5, 5/5 (both) \\
-& \reif & 0.6561 $\pm$ 0.0024 & 0.5942 & 0.7686 & --- \\
-& \prune & 0.6519 $\pm$ 0.0026 & 0.5871 & 0.7709 & --- \\
+\multirow{3}{*}{Study 3 (ours)} & \hyper & \textbf{0.6632 $\pm$ 0.0023} & \textbf{0.6008} & \textbf{0.7781} & 5/5, 5/5 (both) \\
+& \reif & 0.6555 $\pm$ 0.0011 & 0.5928 & 0.7698 & --- \\
+& \prune & 0.6522 $\pm$ 0.0030 & 0.5858 & 0.7721 & --- \\
 \midrule
 \multicolumn{6}{@{}l}{\emph{Paired differences (MRR; Hits@10), 95\% CI}} \\
-\multicolumn{2}{@{}l}{Study 2: \reif\ $-$ native} & \multicolumn{4}{l}{$-0.0068$ [$-0.0104$, $-0.0031$]; \ $-0.0058$ [$-0.0073$, $-0.0043$]} \\
-\multicolumn{2}{@{}l}{Study 3: \reif\ $-$ \hyper} & \multicolumn{4}{l}{$-0.0087$ [$-0.0110$, $-0.0065$]; \ $-0.0092$ [$-0.0106$, $-0.0077$]} \\
-\multicolumn{2}{@{}l}{Study 3: \prune\ $-$ \hyper} & \multicolumn{4}{l}{$-0.0129$ [$-0.0171$, $-0.0087$]; \ $-0.0069$ [$-0.0107$, $-0.0031$]} \\
+\multicolumn{2}{@{}l}{Study 2: \reif\ $-$ native} & \multicolumn{4}{l}{$-0.0073$ [$-0.0095$, $-0.0051$]; \ $-0.0057$ [$-0.0088$, $-0.0025$]} \\
+\multicolumn{2}{@{}l}{Study 3: \reif\ $-$ \hyper} & \multicolumn{4}{l}{$-0.0077$ [$-0.0096$, $-0.0058$]; \ $-0.0083$ [$-0.0119$, $-0.0048$]} \\
+\multicolumn{2}{@{}l}{Study 3: \prune\ $-$ \hyper} & \multicolumn{4}{l}{$-0.0110$ [$-0.0166$, $-0.0053$]; \ $-0.0060$ [$-0.0107$, $-0.0013$]} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -260,18 +263,18 @@ The learning curves (Figure~\ref{fig:curves}a) show why the budget matters. Aver
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{paper1_fig4_standard_protocol_curves.pdf}
-\caption{Test MRR during training under the standard protocol (mean of five seeds; bands span the seeds). Top: MRR. Bottom: paired difference from the preserved or native graph; the insets zoom into epochs 200--401. (a) Study 2: the reified graph leads at most evaluation points before epoch 120, apart from a brief native lead at 30--50 epochs; the dotted line marks the budget of the pilot, which used the training graph and the validation set and recorded the opposite of the converged order. (b) Study 3: the reified arm tracks \hyper\ closely early and falls behind after about 100 epochs; removing qualifiers from the encoder slows learning sharply and leaves a lasting gap.}
+\caption{Test MRR during training under the standard protocol (mean of five seeds; bands span the seeds). Top: MRR. Bottom: paired difference from the preserved or native graph; the insets zoom into epochs 200--401. (a) Study 2: the reified graph leads at most evaluation points before epoch 130, apart from a brief native lead at 30--50 epochs; the dotted line marks the budget of the pilot, which used the training graph and the validation set and recorded the opposite of the converged order. (b) Study 3: the reified arm tracks \hyper\ closely for the first 40 epochs and stays behind from epoch 50; removing qualifiers from the encoder slows learning sharply and leaves a lasting gap.}
 \label{fig:curves}
 \end{figure}
 
 \subsection{Study 3: our encoder under the standard protocol}
 
-Both comparisons favoured \hyper\ on all five seeds and on every reported metric (Table~\ref{tab:std}, lower block). Against \reif\ the MRR gap is $-0.0087$ ($p = 0.0004$); against \prune\ it is $-0.0129$ ($p = 0.0010$). Hits@1, Hits@3 and mean rank point the same way on 5/5 seeds for both controls. The reified arm keeps pace with \hyper\ for the first 70 epochs, leading only at epochs 30--40 on the seed mean, and falls behind after about 100 (Figure~\ref{fig:curves}b); at the final epoch \hyper\ is the best of the three arms on every seed. Removing qualifiers from the encoder slows learning markedly (mean MRR 0.469 vs.\ 0.587 at epoch 50) and the gap persists after convergence, even though the decoder of all three arms receives the qualifier tokens.
+Both comparisons favoured \hyper\ on all five seeds and on every reported metric (Table~\ref{tab:std}, lower block). Against \reif\ the MRR gap is $-0.0077$ ($p = 0.0004$); against \prune\ it is $-0.0110$ ($p = 0.0059$). Hits@1, Hits@3 and mean rank point the same way on 5/5 seeds for both controls. The reified arm keeps pace with \hyper\ for the first 40 epochs, leading only at epoch 30 on the seed mean, and stays behind from epoch 50 on (Figure~\ref{fig:curves}b); at the final epoch \hyper\ is the best of the three arms on every seed. Removing qualifiers from the encoder slows learning markedly (mean MRR 0.470 vs.\ 0.586 at epoch 50) and the gap persists after convergence, even though the decoder of all three arms receives the qualifier tokens.
 
 \subsection{Position among published models}
 \label{sec:position}
 
-Table~\ref{tab:position} places Studies~2 and~3 among published results on WD50K(100) under the same protocol. Our encoder sits at the level of StarE; its 0.0095 margin over StarE is not a judged comparison and comes with 4.9\% more parameters, so we do not claim it. HAHE and MAYPL did not report WD50K(100); the GLoRE authors re-ran both, and their Figure~5 places HAHE at about 0.670 and MAYPL at about 0.658---on either side of our encoder---and GLoRE at about 0.824, far above all of them \citep{ji2026glore}. A gap of about 0.005 is too small to order models whose protocols may differ, which is why we ran HAHE on our pipeline. Study~1's WD50K number (0.147) does not belong in this table: it masks any role including qualifier values, ranks all 18,025 entities of its loader, trains for 1,500 steps of 32 facts at $d=64$ rather than about 17.5 million row updates at $d=200$, and scores a 2,000-fact sample.
+Table~\ref{tab:position} places Studies~2 and~3 among published results on WD50K(100) under the same protocol. Our encoder sits at the level of StarE; its 0.0091 margin over StarE is not a judged comparison and comes with 4.9\% more parameters, so we do not claim it. HAHE and MAYPL did not report WD50K(100); the GLoRE authors re-ran both, and their Figure~5 places HAHE at about 0.670 and MAYPL at about 0.658---on either side of our encoder---and GLoRE at about 0.824, far above all of them \citep{ji2026glore}. Gaps of 0.005 to 0.007 are too small to order models whose protocols may differ, which is why we ran HAHE on our pipeline. Study~1's WD50K number (0.147) does not belong in this table: it masks any role including qualifier values, ranks all 18,025 entities of its loader, trains for 1,500 steps of 32 facts at $d=64$ rather than about 17.5 million row updates at $d=200$, and scores a 2,000-fact sample.
 
 \begin{table}[t]
 \centering
@@ -290,12 +293,12 @@ HINGE & 0.492 & 0.636 & \citet{galkin2020stare} \\
 Transformer (H) & 0.562 & 0.677 & \citet{galkin2020stare} \\
 StarE (H) & 0.654 & 0.777 & \citet{galkin2020stare} \\
 \midrule
-StarE native graph, our run (5 seeds) & 0.6553 & 0.7766 & Study 2 \\
-StarE reified graph (5 seeds) & 0.6485 & 0.7708 & Study 2 \\
-Our encoder, \prune\ (5 seeds) & 0.6519 & 0.7709 & Study 3 \\
-Our encoder, \reif\ (5 seeds) & 0.6561 & 0.7686 & Study 3 \\
-Our encoder, \hyper\ (5 seeds) & 0.6648 & 0.7777 & Study 3 \\
-HAHE, our run on the same pipeline (5 seeds)\tnote{b} & 0.6784 & 0.7947 & This paper \\
+StarE native graph, our run (5 seeds) & 0.6541 & 0.7768 & Study 2 \\
+StarE reified graph (5 seeds) & 0.6468 & 0.7711 & Study 2 \\
+Our encoder, \prune\ (5 seeds) & 0.6522 & 0.7721 & Study 3 \\
+Our encoder, \reif\ (5 seeds) & 0.6555 & 0.7698 & Study 3 \\
+Our encoder, \hyper\ (5 seeds) & 0.6632 & 0.7781 & Study 3 \\
+HAHE, our run on the same pipeline (5 seeds)\tnote{b} & 0.6772 & 0.7939 & This paper \\
 \midrule
 MAYPL, re-run by \citet{ji2026glore}\tnote{a} & $\approx$0.658 & --- & \citet{ji2026glore}, Fig.~5(a) \\
 HAHE, re-run by \citet{ji2026glore}\tnote{a} & $\approx$0.670 & --- & \citet{ji2026glore}, Fig.~5(a) \\
@@ -304,13 +307,13 @@ GLoRE\tnote{a} & $\approx$0.824 & --- & \citet{ji2026glore}, Fig.~5(a) \\
 \end{tabular}
 \begin{tablenotes}\footnotesize
 \item[a] The GLoRE paper reports WD50K(100) only as a figure. We read the marker positions of Figure~5(a) (main entities) from the page rendered at 400 dpi against its grid lines; the read values reproduce the figure's printed margin of GLoRE over HAHE (+0.153, +23\%) to within 0.001, and we estimate the reading error at about $\pm$0.003.
-\item[b] HAHE's public code at a pinned commit, unmodified, with its published WD50K hyperparameters (not tuned) for 300 epochs, on the same rows, queries, candidates and scoring as Studies~2 and~3 (Section~\ref{sec:hahe-design}); judged against \hyper\ in Table~\ref{tab:hahe}. Under HAHE's own ranking (all 18,791 entities as candidates, ties counted against the target) the mean MRR is 0.6778.
+\item[b] HAHE's public code at a pinned commit, unmodified, with its published WD50K hyperparameters (not tuned) for 300 epochs, on the same rows, queries, candidates and scoring as Studies~2 and~3 (Section~\ref{sec:hahe-design}); judged against \hyper\ in Table~\ref{tab:hahe}. Under HAHE's own ranking (all 18,791 entities as candidates, ties counted against the target) the mean MRR is 0.6766.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
 \paragraph{HAHE on the same pipeline.}
-HAHE beat our encoder on both judged metrics on all five seeds (Table~\ref{tab:hahe}): MRR $+0.0135$ (95\% CI $+0.0103$ to $+0.0168$) and Hits@10 $+0.0170$ ($+0.0130$ to $+0.0210$). The port reproduces the literature: under HAHE's own ranking rule its mean MRR is 0.6778, $+0.008$ from the GLoRE re-run. Two details qualify the lead. It comes from subject prediction ($+0.0305$ MRR, 5/5 seeds); on object prediction our encoder is ahead on four of five seeds ($-0.0034$). And HAHE's mean rank is worse on every seed (411.9 vs.\ 357.3): it ranks more answers near the top but pushes the answers it misses further down. The unmatched budgets do not explain the result, since HAHE's test MRR passes our encoder's final value by epoch 20 and changes little after epoch 50. HAHE differs from our encoder in size, in its fact-level Transformer and in its training objective, and we did not separate these. HAHE also keeps each fact whole, so its lead bears on the encoder, not on preservation versus reification; whether HAHE loses accuracy on the reified graph is untested. Under an identical pipeline our encoder sits below HAHE. It is a vehicle for a controlled comparison, not a competitor.
+HAHE beat our encoder on both judged metrics on all five seeds (Table~\ref{tab:hahe}): MRR $+0.0140$ (95\% CI $+0.0105$ to $+0.0176$) and Hits@10 $+0.0158$ ($+0.0143$ to $+0.0173$). The port reproduces the literature: under HAHE's own ranking rule its mean MRR is 0.6766, $+0.007$ from the GLoRE re-run. Two details qualify the lead. It comes from subject prediction ($+0.0309$ MRR, 5/5 seeds); on object prediction our encoder is ahead on four of five seeds ($-0.0029$). And HAHE's mean rank is worse on every seed (409.5 vs.\ 356.0): it ranks more answers near the top but pushes the answers it misses further down. The unmatched budgets do not explain the result, since HAHE's test MRR passes our encoder's final value by epoch 20 and changes little after epoch 50. HAHE differs from our encoder in size, in its fact-level Transformer and in its training objective, and we did not separate these. HAHE also keeps each fact whole, so its lead bears on the encoder, not on preservation versus reification; whether HAHE loses accuracy on the reified graph is untested. Under an identical pipeline our encoder sits below HAHE. It is a vehicle for a controlled comparison, not a competitor.
 
 \begin{table}[t]
 \centering
@@ -322,13 +325,13 @@ HAHE beat our encoder on both judged metrics on all five seeds (Table~\ref{tab:h
 \toprule
  & \hyper & HAHE & Difference [95\% CI] & HAHE ahead \\
 \midrule
-MRR & 0.6648 $\pm$ 0.0026 & \textbf{0.6784 $\pm$ 0.0017} & $+0.0135$ [$+0.0103$, $+0.0168$] & 5/5 \\
-Hits@10 & 0.7777 $\pm$ 0.0017 & \textbf{0.7947 $\pm$ 0.0028} & $+0.0170$ [$+0.0130$, $+0.0210$] & 5/5 \\
-Hits@1 & 0.6025 & \textbf{0.6152} & $+0.0127$ & 5/5 \\
-Mean rank\tnote{a} & \textbf{357.3} & 411.9 & $+54.6$ & 0/5 \\
+MRR & 0.6632 $\pm$ 0.0023 & \textbf{0.6772 $\pm$ 0.0010} & $+0.0140$ [$+0.0105$, $+0.0176$] & 5/5 \\
+Hits@10 & 0.7781 $\pm$ 0.0019 & \textbf{0.7939 $\pm$ 0.0011} & $+0.0158$ [$+0.0143$, $+0.0173$] & 5/5 \\
+Hits@1 & 0.6008 & \textbf{0.6138} & $+0.0130$ & 5/5 \\
+Mean rank\tnote{a} & \textbf{356.0} & 409.5 & $+53.5$ & 0/5 \\
 \midrule
-Object MRR & \textbf{0.6757} & 0.6723 & $-0.0034$ & 1/5 \\
-Subject MRR & 0.6539 & \textbf{0.6844} & $+0.0305$ & 5/5 \\
+Object MRR & \textbf{0.6737} & 0.6708 & $-0.0029$ & 1/5 \\
+Subject MRR & 0.6527 & \textbf{0.6836} & $+0.0309$ & 5/5 \\
 \midrule
 Parameters & 5,318,216 & 26,584,063 & & \\
 \bottomrule
@@ -341,30 +344,31 @@ Parameters & 5,318,216 & 26,584,063 & & \\
 
 \subsection{Cost}
 
-Reification enlarges the graph. On WD50K(100) the reified graph used 1.7$\times$ the GPU memory in Study~1 (970 vs.\ 569 MB), 1.5$\times$ in Study~2 (1,537 vs.\ 1,022 MB) and 2.2$\times$ in Study~3 (2,850 vs.\ 1,309 MB), and in Study~3 it took 30\% longer per epoch (42.8 vs.\ 33.0~s). In Study~2 the reified arm was faster (36.1 vs.\ 47.2~s per epoch) because StarE's native encoder spends time on qualifier aggregation that the reified arm does not need. HAHE is heavier than our encoder: five times the parameters, 4,023 vs.\ 1,309~MB of GPU memory, and 114.3 vs.\ 33.0~s of training compute per epoch, about 2.6 times the compute per run despite its shorter budget.
+Reification enlarges the graph. On WD50K(100) the reified graph used 1.7$\times$ the GPU memory in Study~1 (970 vs.\ 569 MB), 1.5$\times$ in Study~2 (1,537 vs.\ 1,022 MB) and 2.2$\times$ in Study~3 (2,850 vs.\ 1,309 MB), and in Study~3 it took 1.8 times as long per epoch (24.4 vs.\ 13.7~s). In Study~2 the reified arm was faster (21.5 vs.\ 27.3~s per epoch) because StarE's native encoder spends time on qualifier aggregation that the reified arm does not need. HAHE is heavier than our encoder: five times the parameters, 4,023 vs.\ 1,309~MB of GPU memory, and 49.7 vs.\ 13.7~s of training compute per epoch, about 2.7 times the compute per run despite its shorter budget.
 
 \FloatBarrier
 \section{Discussion}
+\label{sec:discussion}
 
 \paragraph{What the evidence supports.}
-The same direction appeared in all nine judged comparisons and in the report-only condition, with two encoders, two protocols and two budgets, on 5/5 seeds each time. Under the standard protocol and budget the gaps are small (0.007--0.013 MRR) and their size is not the evidence; their consistency is. We read the result as: \emph{for the two message-passing encoders we tested, the standard reification of an n-ary fact is a slightly worse input than the fact itself; in Study~1's synthetic setting the difference did not come from the output head or from effective depth, and across studies it did not come from the text encoder or from a short budget}.
+The same direction appeared in all nine judged comparisons, on 5/5 seeds each time, and in the report-only condition (5/5 seeds for retrieval, 4/5 for completion), with two encoders, two protocols and two budgets. Under the standard protocol and budget the gaps are small (0.007--0.011 MRR) and their size is not the evidence; their consistency is. We read the result as: \emph{for the two message-passing encoders we tested, the standard reification of an n-ary fact is a slightly worse input than the fact itself; in Study~1's synthetic setting the difference did not come from the output head or from effective depth, and across studies it did not come from the text encoder or from a short budget}.
 
 \paragraph{Why preservation helps.}
 In the reified graph, members of a fact meet only through the statement node, two hops apart, and the fact's state is an ordinary node that is updated only after a further layer. The depth condition shows that the number of hops alone is not the reason: four layers did not close the gap in Study~1. In Study~3 both \hyper\ and \reif\ let qualifier values receive messages, so ``qualifier values are updated'' is not the reason either. The difference that remains is where the fact's state lives: as an edge state updated jointly with its members (\hyper), or as an ordinary node competing with entity nodes for the same message-passing capacity (\reif). We offer this as a hypothesis; none of our studies isolates it.
 
 \paragraph{Budget and the direction of comparisons.}
-With StarE's encoder, short budgets favoured the reified graph: it led at most evaluation points before epoch 120, by about 0.09 MRR at 70--80 epochs. With our encoder the reified arm led only at epochs 30--40, and in Study~1 \hyper\ led by a wide margin at a short budget. The early advantage is therefore a property of the StarE pairing, not of reification in general. It still matters for anyone comparing representations: a comparison stopped early can report the opposite of the converged order.
+With StarE's encoder, short budgets favoured the reified graph: it led at most evaluation points before epoch 130, by 0.10 and 0.09 MRR at 70 and 80 epochs. With our encoder the reified arm led only at epoch 30, and in Study~1 \hyper\ led by a wide margin at a short budget. The early advantage is therefore a property of the StarE pairing, not of reification in general. It still matters for anyone comparing representations: a comparison stopped early can report the opposite of the converged order.
 
 \paragraph{Does qualifier structure matter at all?}
 \citet{wang2025understanding} report that a qualifier-free NBFNet matches or exceeds hyper-relational models on WD50K. In Study~3 removing qualifiers from the encoder lost on all five seeds even though the decoder still saw them. The two results are not in conflict: WD50K(100) has qualifiers on every statement while WD50K has them on 13.6\%, and the models differ. We conclude only that, on a dataset where qualifiers are dense, encoder-side qualifier structure is not replaced by decoder-side qualifier tokens.
 
 \paragraph{What we do not claim.}
-\emph{Retrieval.} In Study~1, the structure-free \textsf{flat\_text} line beat \hyper\ at retrieval under the frozen sentence encoder (recall@5 0.897 vs.\ 0.846), as the charter had predicted, while losing badly at completion (0.236 vs.\ 0.405). Finding a fact and binding its participants are different abilities (Figure~\ref{fig:strengths}); recall@5 served only to compare the two structured representations. \emph{Accuracy.} The encoder is not a state-of-the-art model: on the identical pipeline it is below HAHE on all five seeds, and it is far below GLoRE (Table~\ref{tab:position}); only the HAHE comparison is judged, and the rest of the position is descriptive. \emph{Generality.} Two encoders and two datasets (one synthetic, one Wikidata) do not support ``on any backbone'' or ``on any knowledge graph''. \emph{Language models.} We also pre-registered an attempt to inject the encoder's states into a frozen decoder-only language model \citep{qwen2024} as an alternative to retrieval-augmented generation \citep{lewis2020rag}. All six cycles failed: the best arm reached 0.244 on multi-constraint questions, below a plain list of the retrieved entity names (0.400). The advantage measured here is an encoder-level property and stops there.
+\emph{Retrieval.} In Study~1, the structure-free \textsf{flat\_text} line beat \hyper\ at retrieval under the frozen sentence encoder (recall@5 0.897 vs.\ 0.846), as the charter had predicted, while losing badly at completion (0.234 vs.\ 0.405). Finding a fact and binding its participants are different abilities (Figure~\ref{fig:strengths}); recall@5 served only to compare the two structured representations. \emph{Accuracy.} The encoder is not a state-of-the-art model: on the identical pipeline it is below HAHE on all five seeds, and it is far below GLoRE (Table~\ref{tab:position}); only the HAHE comparison is judged, and the rest of the position is descriptive. \emph{Generality.} Two encoders and two datasets (one synthetic, one Wikidata) do not support ``on any backbone'' or ``on any knowledge graph''. \emph{Language models.} We also pre-registered an attempt to inject the encoder's states into a frozen decoder-only language model \citep{qwen2024} as an alternative to retrieval-augmented generation \citep{lewis2020rag}. All six cycles failed: the best arm reached 0.244 on multi-constraint questions, below a plain list of the retrieved entity names (0.400). The advantage measured here is an encoder-level property and stops there.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\linewidth]{paper1_fig3_opposite_strengths.pdf}
-\caption{Finding a fact and choosing its participants are different abilities (Study~1 diagnostic, three seeds, ties broken by argmax; not a judged result). The structure-free text encoder ranks first at retrieval and last at completion; \hyper\ ranks first at completion and second at retrieval.}
+\caption{Finding a fact and choosing its participants are different abilities (Study~1 diagnostic, three seeds, ties broken by argmax; not a judged result). The structure-free text encoder ranks first at retrieval and last at completion. In this more lenient setting \reif\ is slightly ahead of \hyper\ at completion (0.754 vs.\ 0.746), unlike the judged Table~\ref{tab:study1}; \hyper\ ranks second at retrieval and first when the participant must be chosen among the retrieved entities (right panel).}
 \label{fig:strengths}
 \end{figure}
 
@@ -373,10 +377,10 @@ With StarE's encoder, short budgets favoured the reified graph: it led at most e
 
 \section{Conclusion}
 
-Holding the encoder, its budget and its information fixed, and its parameters fixed or within 1.6\% (except the deliberately larger control of the depth condition), keeping an n-ary fact whole---as a hyperedge, or as StarE's qualifier-carrying edge---was a better input than its standard reification in all nine judged comparisons, on two encoders and under two protocols. Under the standard protocol the advantage is about one point of MRR and is in place by epoch 120 of 401 in both studies; with StarE's encoder, reification learns faster early and can look better at short budgets. The practical advice is modest: if a model can take n-ary facts directly, giving it the reified form costs a little accuracy and more memory, and representation comparisons should be judged at convergence. The evidence concerns the input representation, not our encoder as a model: on an identical pipeline HAHE beats it on all five seeds.
+Holding the encoder, its budget and its information fixed, and its parameters fixed or within 1.6\% (except the deliberately larger control of the depth condition), keeping an n-ary fact whole---as a hyperedge, or as StarE's qualifier-carrying edge---was a better input than its standard reification in all nine judged comparisons, on two encoders and under two protocols. Under the standard protocol the advantage is about one point of MRR at convergence, and its direction is settled by epoch 130 of 401 in both studies; with StarE's encoder, reification learns faster early and can look better at short budgets. The practical advice is modest: if a model can take n-ary facts directly, giving it the reified form costs a little accuracy and more memory, and representation comparisons should be judged at convergence. The evidence concerns the input representation, not our encoder as a model: on an identical pipeline HAHE beats it on all five seeds.
 
 \section*{Data and code availability}
-Code (including the bridge that runs HAHE's pinned public code on the StarE pipeline), run configurations, per-epoch metrics, judgment files and the plan of each study (in Korean) are available at \url{https://github.com/booobing/preserve-do-not-reify}. WD50K(100) is part of the StarE release \citep{galkin2020stare}. Every number in this manuscript is checked against the run artifacts by a script in the repository.
+Code (including the bridge that runs HAHE's pinned public code on the StarE pipeline), run configurations, per-epoch metrics, judgment files and the plan of each study (in Korean) are available at \url{https://github.com/booobing/preserve-do-not-reify}. WD50K(100) is part of the StarE release \citep{galkin2020stare}. Every run result in this manuscript is generated from these artifacts by a script, and a second script checks every decimal number in the text against the generated values; the Study~2 pilot and the language-model attempt are earlier runs (Section~\ref{sec:implementation}).
 
 \section*{Declaration of generative AI use}
 [The authors must complete this statement truthfully.] During the preparation of this work the author(s) used Claude (Anthropic) to write and debug experiment code, run analyses, and draft and edit the text. After using this tool, the author(s) reviewed and edited the content and take full responsibility for the publication.
@@ -398,11 +402,11 @@ Code (including the bridge that runs HAHE's pinned public code on the StarE pipe
 \cmidrule(lr){2-3}\cmidrule(lr){4-6}
 Seed & native & \reif & \hyper & \reif & \prune \\
 \midrule
-1 & 0.6551 / 0.7751 & 0.6468 / 0.7702 & 0.6657 / 0.7803 & 0.6578 / 0.7725 & 0.6519 / 0.7698 \\
-2 & 0.6566 / 0.7753 & 0.6501 / 0.7705 & 0.6651 / 0.7768 & 0.6559 / 0.7664 & 0.6556 / 0.7731 \\
-3 & 0.6541 / 0.7786 & 0.6504 / 0.7714 & 0.6657 / 0.7785 & 0.6588 / 0.7699 & 0.6485 / 0.7687 \\
-4 & 0.6568 / 0.7760 & 0.6458 / 0.7691 & 0.6604 / 0.7767 & 0.6525 / 0.7662 & 0.6510 / 0.7712 \\
-5 & 0.6541 / 0.7777 & 0.6496 / 0.7727 & 0.6672 / 0.7764 & 0.6556 / 0.7679 & 0.6527 / 0.7715 \\
+1 & 0.6534 / 0.7745 & 0.6437 / 0.7678 & 0.6621 / 0.7803 & 0.6555 / 0.7693 & 0.6529 / 0.7738 \\
+2 & 0.6528 / 0.7767 & 0.6468 / 0.7735 & 0.6617 / 0.7767 & 0.6551 / 0.7702 & 0.6501 / 0.7715 \\
+3 & 0.6555 / 0.7774 & 0.6479 / 0.7690 & 0.6645 / 0.7781 & 0.6551 / 0.7664 & 0.6493 / 0.7709 \\
+4 & 0.6548 / 0.7793 & 0.6470 / 0.7720 & 0.6610 / 0.7758 & 0.6545 / 0.7706 & 0.6569 / 0.7754 \\
+5 & 0.6541 / 0.7759 & 0.6489 / 0.7732 & 0.6667 / 0.7797 & 0.6573 / 0.7724 & 0.6518 / 0.7688 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -415,11 +419,11 @@ Seed & native & \reif & \hyper & \reif & \prune \\
 \toprule
 Seed & \hyper & HAHE & HAHE, own rule & Object & Subject \\
 \midrule
-1 & 0.6657 / 0.7803 & 0.6775 / 0.7974 & 0.6769 & 0.6726 / 0.6706 & 0.6589 / 0.6844 \\
-2 & 0.6651 / 0.7768 & 0.6770 / 0.7945 & 0.6765 & 0.6760 / 0.6719 & 0.6542 / 0.6822 \\
-3 & 0.6657 / 0.7785 & 0.6777 / 0.7902 & 0.6771 & 0.6789 / 0.6708 & 0.6525 / 0.6845 \\
-4 & 0.6604 / 0.7767 & 0.6783 / 0.7948 & 0.6776 & 0.6721 / 0.6728 & 0.6487 / 0.6837 \\
-5 & 0.6672 / 0.7764 & 0.6813 / 0.7967 & 0.6807 & 0.6790 / 0.6756 & 0.6553 / 0.6871 \\
+1 & 0.6621 / 0.7803 & 0.6763 / 0.7941 & 0.6758 & 0.6725 / 0.6689 & 0.6517 / 0.6836 \\
+2 & 0.6617 / 0.7767 & 0.6785 / 0.7928 & 0.6778 & 0.6742 / 0.6722 & 0.6493 / 0.6848 \\
+3 & 0.6645 / 0.7781 & 0.6760 / 0.7944 & 0.6754 & 0.6741 / 0.6689 & 0.6549 / 0.6831 \\
+4 & 0.6610 / 0.7758 & 0.6778 / 0.7928 & 0.6770 & 0.6725 / 0.6733 & 0.6494 / 0.6823 \\
+5 & 0.6667 / 0.7797 & 0.6774 / 0.7954 & 0.6768 & 0.6751 / 0.6707 & 0.6582 / 0.6841 \\
 \bottomrule
 \end{tabular}
 \end{table}

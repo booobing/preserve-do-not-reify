@@ -1,0 +1,592 @@
+[
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "hyper",
+    "seed": 1,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 7.1880388259887695,
+    "final_loss": 1.2774782180786133,
+    "retrieval": {
+      "recall@1": 0.4529914855957031,
+      "recall@5": 0.8205128908157349,
+      "recall@10": 0.9059829711914062,
+      "mrr": 0.6266148686408997,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.5,
+      "acc@3": 0.7288135593220338,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.52173912525177,
+      "recall@5": 0.8434782028198242,
+      "recall@10": 0.9478260278701782,
+      "mrr": 0.6586461067199707,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4915254237288136,
+      "acc@3": 0.7796610169491526,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 40.254949599999236,
+    "peak_vram_mb": 82.171875,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "hyper",
+    "seed": 2,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.965511798858643,
+    "final_loss": 0.9099977016448975,
+    "retrieval": {
+      "recall@1": 0.46153849363327026,
+      "recall@5": 0.8803419470787048,
+      "recall@10": 0.9487180113792419,
+      "mrr": 0.6354554295539856,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.5084745762711864,
+      "acc@3": 0.7711864406779662,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.46956518292427063,
+      "recall@5": 0.7913042902946472,
+      "recall@10": 0.8869564533233643,
+      "mrr": 0.6196010112762451,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.5169491525423728,
+      "acc@3": 0.8135593220338984,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 43.32473890000256,
+    "peak_vram_mb": 82.1728515625,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "hyper",
+    "seed": 3,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 7.224139213562012,
+    "final_loss": 1.4346771240234375,
+    "retrieval": {
+      "recall@1": 0.5470085740089417,
+      "recall@5": 0.8717949390411377,
+      "recall@10": 0.9316239953041077,
+      "mrr": 0.6830562949180603,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.4745762711864407,
+      "acc@3": 0.7627118644067796,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.417391300201416,
+      "recall@5": 0.8608695268630981,
+      "recall@10": 0.9391303658485413,
+      "mrr": 0.6022149920463562,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.5084745762711864,
+      "acc@3": 0.8220338983050848,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 43.19395539999823,
+    "peak_vram_mb": 82.1708984375,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "hyper",
+    "seed": 4,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.3140764236450195,
+    "final_loss": 0.7970554232597351,
+    "retrieval": {
+      "recall@1": 0.5555555820465088,
+      "recall@5": 0.8632479310035706,
+      "recall@10": 0.9401710033416748,
+      "mrr": 0.6950616836547852,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.5169491525423728,
+      "acc@3": 0.7627118644067796,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.49565213918685913,
+      "recall@5": 0.8260869383811951,
+      "recall@10": 0.9043477773666382,
+      "mrr": 0.6396436095237732,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.559322033898305,
+      "acc@3": 0.7796610169491526,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 51.40155129999039,
+    "peak_vram_mb": 82.1708984375,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "hyper",
+    "seed": 5,
+    "params": 351553,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 5.991250038146973,
+    "final_loss": 0.9933165907859802,
+    "retrieval": {
+      "recall@1": 0.5384615659713745,
+      "recall@5": 0.8803419470787048,
+      "recall@10": 0.9401710033416748,
+      "mrr": 0.6954261064529419,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.5084745762711864,
+      "acc@3": 0.7542372881355932,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.5130434632301331,
+      "recall@5": 0.8434782028198242,
+      "recall@10": 0.9043477773666382,
+      "mrr": 0.6507601737976074,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4915254237288136,
+      "acc@3": 0.7796610169491526,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 44.05224089999683,
+    "peak_vram_mb": 82.171875,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "reified_binary_deep",
+    "seed": 1,
+    "params": 401729,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.535516262054443,
+    "final_loss": 1.3047679662704468,
+    "retrieval": {
+      "recall@1": 0.2905983030796051,
+      "recall@5": 0.7179487347602844,
+      "recall@10": 0.8376069068908691,
+      "mrr": 0.48703402280807495,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.4322033898305085,
+      "acc@3": 0.7288135593220338,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.24347825348377228,
+      "recall@5": 0.6608695387840271,
+      "recall@10": 0.8260869383811951,
+      "mrr": 0.41621533036231995,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4491525423728814,
+      "acc@3": 0.7542372881355932,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 57.85822480000206,
+    "peak_vram_mb": 127.5947265625,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "reified_binary_deep",
+    "seed": 2,
+    "params": 401729,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.9093170166015625,
+    "final_loss": 1.7816190719604492,
+    "retrieval": {
+      "recall@1": 0.14529915153980255,
+      "recall@5": 0.4957265257835388,
+      "recall@10": 0.6410256624221802,
+      "mrr": 0.31092971563339233,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.3728813559322034,
+      "acc@3": 0.7372881355932204,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.16521738469600677,
+      "recall@5": 0.5565217137336731,
+      "recall@10": 0.7739130258560181,
+      "mrr": 0.3428659737110138,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4406779661016949,
+      "acc@3": 0.8305084745762712,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 57.662766499997815,
+    "peak_vram_mb": 127.595703125,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "reified_binary_deep",
+    "seed": 3,
+    "params": 401729,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.408074378967285,
+    "final_loss": 1.6863512992858887,
+    "retrieval": {
+      "recall@1": 0.23076924681663513,
+      "recall@5": 0.6153846383094788,
+      "recall@10": 0.7777777910232544,
+      "mrr": 0.39211761951446533,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.3813559322033898,
+      "acc@3": 0.6949152542372882,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.21739129722118378,
+      "recall@5": 0.6347825527191162,
+      "recall@10": 0.7652173638343811,
+      "mrr": 0.4071589410305023,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4830508474576271,
+      "acc@3": 0.7372881355932204,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 63.147746900009224,
+    "peak_vram_mb": 127.59375,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "reified_binary_deep",
+    "seed": 4,
+    "params": 401729,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 6.699739456176758,
+    "final_loss": 1.7354676723480225,
+    "retrieval": {
+      "recall@1": 0.23076924681663513,
+      "recall@5": 0.6068376302719116,
+      "recall@10": 0.7948718070983887,
+      "mrr": 0.39900556206703186,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.3644067796610169,
+      "acc@3": 0.7033898305084746,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.260869562625885,
+      "recall@5": 0.678260862827301,
+      "recall@10": 0.8260869383811951,
+      "mrr": 0.44291770458221436,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.4406779661016949,
+      "acc@3": 0.7966101694915254,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 60.17598159998306,
+    "peak_vram_mb": 127.59375,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  },
+  {
+    "factor": "v2e_depth_parity",
+    "factor_config": {
+      "inductive": false,
+      "head_parity": true,
+      "text_tower": "hashing",
+      "real": false,
+      "control_arm": "reified_binary_deep"
+    },
+    "arm": "reified_binary_deep",
+    "seed": 5,
+    "params": 401729,
+    "steps": 1500,
+    "batch_size": 32,
+    "lr": 0.002,
+    "first_loss": 7.27446174621582,
+    "final_loss": 1.527348518371582,
+    "retrieval": {
+      "recall@1": 0.2905983030796051,
+      "recall@5": 0.6666666865348816,
+      "recall@10": 0.8632479310035706,
+      "mrr": 0.4740217328071594,
+      "n": 117.0
+    },
+    "completion": {
+      "acc@1": 0.3559322033898305,
+      "acc@3": 0.652542372881356,
+      "n": 118.0
+    },
+    "val_retrieval": {
+      "recall@1": 0.23478259146213531,
+      "recall@5": 0.678260862827301,
+      "recall@10": 0.834782600402832,
+      "mrr": 0.4357938766479492,
+      "n": 115.0
+    },
+    "val_completion": {
+      "acc@1": 0.3983050847457627,
+      "acc@3": 0.6864406779661016,
+      "n": 118.0
+    },
+    "inductive": {
+      "inductive": 0.0
+    },
+    "mask_chunk": 128,
+    "wall_time_s": 64.2634455000225,
+    "peak_vram_mb": 127.5947265625,
+    "device": "cuda",
+    "deterministic": true,
+    "model_config": {
+      "d": 64,
+      "layers": 2,
+      "text_dim": 64,
+      "text_buckets": 4096,
+      "dropout": 0.0,
+      "head_parity": true,
+      "text_tower": "hashing"
+    }
+  }
+]

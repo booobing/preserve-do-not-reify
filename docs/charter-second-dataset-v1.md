@@ -123,3 +123,12 @@ JF17K 원본(누수판)은 Phase 0 후보에서 뺀다. 같은 크기라 비용�
 - 운영: 기존 장시간 실행 규칙(`LONG_RUN.lock`, GPU guard: 전력 한도가 160 W를 넘거나 SM 클럭이 15초 간격으로 두 번 연속 1,450 MHz를 넘으면 중단, 리셋 뒤 같은 명령으로 재개). Windows 업데이트 일시 중지는 2026-11-25 02:10 UTC에 끝난다. 실행이 그보다 길어지면 사용자에게 연장을 요청한다.
 - Non-goals: JF17K에서의 HAHE 실행, 하이퍼파라미터 탐색, 원본 JF17K, WD50K(66).
 - Touched files (Phase 1): `.harness/scripts/run_stare_judged.ps1`(`-Dataset`; 기본값이면 명령이 이전과 같음), `.harness/scripts/judge_stare_input_representation.py`(`--no-reproduction`), `tests/test_stare_judged.py`(테스트 1개), `outputs/second_dataset_v1/judged_jf17k/`.
+
+## 10. Addendum — 판정 전 관측 기록 (2026-11-18)
+
+- 판정 실행은 2026-11-10 사용자 요청으로 중지된 상태다(`driver.log`). `hyper`, `reified`, `native_hyper`는 seed 1·2가 401 epoch까지 끝났고, seed 3–5는 시작 전이다.
+- 2026-11-18 온톨로지 검색 v11(`docs/charter-ontology-rag-system-v11.md`)이 이 실행의 **`native_hyper` seed 1 체크포인트**(`judged_jf17k/native_hyper/seed_1/state.pt`)를 읽기 전용으로 썼다. 체크포인트를 복원하는 확인 과정에서 StarE 평가 루프가 그 seed의 JF17K test 지표를 로그(`outputs/ontology_rag_system_v11/head/head_run.log`)에 찍었다. 지표는 count, MR, MRR, Hits@1/3/5/10으로, 목적어 예측, 주어 예측, 전체 세 묶음이다. 작업자(Claude)가 그 로그 끝부분을 출력하면서 일부(Hits@1/3/5/10 한 묶음)를 읽었다.
+- 따라서 **§9의 판정(K1–K3)은 "판정 전 test 지표 무관측"이 아니다.** 관측 범위는 다섯 arm 중 `native_hyper` 한 arm, 다섯 seed 중 seed 1뿐이다. 다른 arm의 값은 보지 않았으므로 arm 간 우열(K1–K3의 승패)은 관측되지 않았다.
+- 이 관측으로 바뀐 것은 없다. §9의 arm, seed, 예산, 판정 규칙은 2026-11-05에 동결된 그대로이고, 이 관측 뒤에 바꾸지 않는다.
+- 이 실행의 결과 문서에는 이 절을 인용해 위 사실을 그대로 적는다.
+- 경위와 재발 방지: `docs/rca-ontology-v11-metric-print.md`.

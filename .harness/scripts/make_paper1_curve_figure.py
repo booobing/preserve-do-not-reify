@@ -6,15 +6,19 @@ Reads only run artifacts:
 
 Top row: mean test MRR over 5 seeds (band = min..max over seeds); the legend names every line with
 its final value. Bottom row: paired difference (control - preserve) per seed, mean line and min..max
-band, with a zero line; the converged gaps (0.007-0.013) are invisible at full scale, so an inset
+band, with a zero line; the converged gaps (about 0.01 MRR) are invisible at full scale, so an inset
 zooms into epochs 200-401. Colours follow paper1_fig1/fig2 (preserve blue, reified orange) plus
 green for the qualifier-free control; line styles differ too, so identity never depends on colour.
 
+Manuscript figure (revision 4 reports the RTX 5070 rerun):
+    uv run --frozen python .harness/scripts/make_paper1_curve_figure.py --root results/paper1_rtx5070 --out outputs/hnn_ontology_figures_rtx5070
+Defaults (--root outputs, --out outputs/hnn_ontology_figures) redraw the first-run (RTX 3060 Ti) figure:
     uv run --frozen python .harness/scripts/make_paper1_curve_figure.py
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -76,7 +80,18 @@ def style(ax) -> None:
     ax.set_axisbelow(True)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    global OUT
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", default=str(ROOT / "outputs"),
+                        help="tree with stare_input_representation_v1/judged and stare_native_encoder_v1/judged "
+                             "(default: the stored runs in outputs/)")
+    parser.add_argument("--out", default=str(OUT), help="figure folder")
+    args = parser.parse_args(argv)
+    root = Path(args.root)
+    STUDIES[0]["root"] = root / "stare_input_representation_v1" / "judged"
+    STUDIES[1]["root"] = root / "stare_native_encoder_v1" / "judged"
+    OUT = Path(args.out)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9})
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.6), sharex=True, gridspec_kw={"height_ratios": [1.15, 1.0]})
     for col, study in enumerate(STUDIES):

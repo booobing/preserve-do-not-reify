@@ -1,0 +1,64 @@
+{
+  "factor": "v2a_inductive",
+  "factor_config": {
+    "inductive": true,
+    "head_parity": false,
+    "text_tower": "hashing",
+    "real": false
+  },
+  "arm": "reified_binary",
+  "seed": 3,
+  "params": 351553,
+  "steps": 1500,
+  "batch_size": 32,
+  "lr": 0.002,
+  "first_loss": 6.135207176208496,
+  "final_loss": 1.8705917596817017,
+  "retrieval": {
+    "recall@1": 0.3333333432674408,
+    "recall@5": 0.7179487347602844,
+    "recall@10": 0.888888955116272,
+    "mrr": 0.49575352668762207,
+    "n": 117.0
+  },
+  "completion": {
+    "acc@1": 0.211864406779661,
+    "acc@3": 0.4491525423728814,
+    "n": 118.0
+  },
+  "val_retrieval": {
+    "recall@1": 0.24347825348377228,
+    "recall@5": 0.6173912882804871,
+    "recall@10": 0.8173912763595581,
+    "mrr": 0.4252697229385376,
+    "n": 115.0
+  },
+  "val_completion": {
+    "acc@1": 0.22033898305084745,
+    "acc@3": 0.423728813559322,
+    "n": 118.0
+  },
+  "inductive": {
+    "inductive": 1.0,
+    "facts_total": 390.0,
+    "facts_in_training_graph": 272.0,
+    "held_out_facts": 118.0,
+    "nodes_total": 78.0,
+    "nodes_in_training_graph": 78.0,
+    "memberships_removed": 498.0
+  },
+  "mask_chunk": 128,
+  "wall_time_s": 50.78664529998787,
+  "peak_vram_mb": 92.2451171875,
+  "device": "cuda",
+  "deterministic": true,
+  "model_config": {
+    "d": 64,
+    "layers": 2,
+    "text_dim": 64,
+    "text_buckets": 4096,
+    "dropout": 0.0,
+    "head_parity": false,
+    "text_tower": "hashing"
+  }
+}
