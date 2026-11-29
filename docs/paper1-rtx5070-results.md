@@ -1,6 +1,6 @@
 # Paper 1 results: from-scratch rerun on one RTX 5070 (manuscript source document)
 
-Every run result in `papers/preserve_vs_reify/preserve_vs_reify.tex` (revision 4, 2026-11-27) comes from this
+Every run result in `papers/preserve_vs_reify/preserve_vs_reify.tex` (revision 5, 2026-11-28) comes from this
 document. The document is generated from the run artifacts by `.harness/scripts/paper1_results_doc.ps1`; do not edit it
 by hand (docs/charter.md, 2026-11-27).
 
@@ -12,10 +12,22 @@ by hand (docs/charter.md, 2026-11-27).
 - Copied unchanged to `results/paper1_rtx5070/` (364 files, 6.9 MB): Study 1 (`hnn_ontology_encoder_v2`), its
   statistics (`hnn_ontology_paper1_stats`, written by `paper1_statistics.py` on that machine), the Study 1 probe
   (`hnn_ontology_representation_split`), Study 2 (`stare_input_representation_v1/judged`), Study 3
-  (`stare_native_encoder_v1/judged`), HAHE (`hahe_same_harness_v1/judged`) and JF17K (`second_dataset_v1`, not
-  used by the manuscript).
-- All 11 verdicts equal the verdicts of the first runs on the RTX 3060 Ti. Study 1 `reified_binary` values differ
-  across the two GPUs (`hyper` values do not); the same GPU repeats a run exactly (docs/checkpoints.md, 2026-11-27).
+  (`stare_native_encoder_v1/judged`), HAHE (`hahe_same_harness_v1/judged`) and JF17K
+  (`second_dataset_v1/judged_jf17k`).
+- The 11 verdicts of Studies 1-3 and the HAHE comparison equal the verdicts of the first runs on the RTX 3060 Ti.
+  Study 1 `reified_binary` values differ across the two GPUs (`hyper` values do not); the same GPU repeats a run
+  exactly (docs/checkpoints.md, 2026-11-27).
+- JF17K (docs/charter-second-dataset-v1.md §9, frozen in the event log on 2026-11-05 before any judged run and
+  committed in 07439de3d on 2026-11-10, before this rerun started): 5 arms x seeds 1-5, 401 epochs, cleaned split of
+  StarE b294b9e2, `--use-test`, two-sided rule, no reproduction check. The run here is the first complete one.
+  Recorded after the run, departures from §9: it ran on the second machine; the pause between optimiser steps was
+  0 ms instead of 150 ms, as in every run of this rerun (the plans of Studies 2 and 3 and HAHE also set 150 ms, a
+  guard against the first machine's power resets; it does not enter the computation); the first machine's run,
+  stopped on 2026-11-10 after 8 of its 25 runs had finished, is not used; the commands came from
+  `rerun_paper1.py`, not `run_stare_judged.ps1`. As charter §10 records, before judging the test metrics of one
+  arm (`native_hyper`) and one seed (seed 1) of that stopped run were printed into a log by another experiment that
+  reused that run's checkpoint, and partly read; arms, seeds, budget and rule were not changed. Because K1 is `no_consistent_order`, §9 confines the
+  claim to WD50K(100) and qualifier-dense data; the result is reported as it is.
 
 ## How this document was made
 
@@ -25,7 +37,8 @@ pwsh .harness/scripts/paper1_results_doc.ps1
 
 It runs `paper1_numbers_extract.ps1` and `paper1_latex_rows.ps1` on `results/paper1_rtx5070` and, for the last section only, on
 `outputs`. Mapping check: on the stored 3060 Ti outputs the same two scripts reproduce all 51 table rows of the
-2026-11-04 manuscript character for character, so every key points at the number the manuscript used.
+2026-11-04 manuscript character for character, so every key points at the number the manuscript used. The JF17K rows
+(revision 5) have no first-run counterpart; they read the same judgment fields as the Study 2 and 3 rows.
 
 ## Generated table rows and values (RTX 5070)
 
@@ -62,6 +75,15 @@ Depth + parity & acc@1 & +0.120 [+0.073, +0.168] & 7.06 & 0.015 & 3.16 \\
 \multicolumn{2}{@{}l}{Study 2: \reif\ $-$ native} & \multicolumn{4}{l}{$-0.0073$ [$-0.0095$, $-0.0051$]; \ $-0.0057$ [$-0.0088$, $-0.0025$]} \\
 \multicolumn{2}{@{}l}{Study 3: \reif\ $-$ \hyper} & \multicolumn{4}{l}{$-0.0077$ [$-0.0096$, $-0.0058$]; \ $-0.0083$ [$-0.0119$, $-0.0048$]} \\
 \multicolumn{2}{@{}l}{Study 3: \prune\ $-$ \hyper} & \multicolumn{4}{l}{$-0.0110$ [$-0.0166$, $-0.0053$]; \ $-0.0060$ [$-0.0107$, $-0.0013$]} \\
+%% tab:jf17k
+\multirow{2}{*}{Study 2 (StarE)} & native graph & \textbf{0.3800 $\pm$ 0.0010} & \textbf{0.2818} & \textbf{0.5823} & 3/5, 5/5 \\
+& \reif & 0.3785 $\pm$ 0.0021 & 0.2814 & 0.5745 & 2/5, 0/5 \\
+\multirow{3}{*}{Study 3 (ours)} & \hyper & \textbf{0.3787 $\pm$ 0.0020} & \textbf{0.2819} & \textbf{0.5775} & 4/5, 5/5 vs \reif; 5/5, 5/5 vs \prune \\
+& \reif & 0.3765 $\pm$ 0.0015 & 0.2809 & 0.5727 & 1/5, 0/5 \\
+& \prune & 0.3745 $\pm$ 0.0020 & 0.2784 & 0.5723 & 0/5, 0/5 \\
+\multicolumn{2}{@{}l}{Study 2: \reif\ $-$ native} & \multicolumn{4}{l}{$-0.0015$ [$-0.0041$, $+0.0011$]; \ $-0.0077$ [$-0.0125$, $-0.0030$]} \\
+\multicolumn{2}{@{}l}{Study 3: \reif\ $-$ \hyper} & \multicolumn{4}{l}{$-0.0022$ [$-0.0048$, $+0.0004$]; \ $-0.0048$ [$-0.0076$, $-0.0020$]} \\
+\multicolumn{2}{@{}l}{Study 3: \prune\ $-$ \hyper} & \multicolumn{4}{l}{$-0.0042$ [$-0.0061$, $-0.0022$]; \ $-0.0051$ [$-0.0099$, $-0.0003$]} \\
 %% tab:position (our rows)
 StarE native graph, our run (5 seeds) & 0.6541 & 0.7768 & Study 2 \\
 StarE reified graph (5 seeds) & 0.6468 & 0.7711 & Study 2 \\
@@ -88,6 +110,12 @@ Subject MRR & 0.6527 & \textbf{0.6836} & $+0.0309$ & 5/5 \\
 3 & 0.6645 / 0.7781 & 0.6760 / 0.7944 & 0.6754 & 0.6741 / 0.6689 & 0.6549 / 0.6831 \\
 4 & 0.6610 / 0.7758 & 0.6778 / 0.7928 & 0.6770 & 0.6725 / 0.6733 & 0.6494 / 0.6823 \\
 5 & 0.6667 / 0.7797 & 0.6774 / 0.7954 & 0.6768 & 0.6751 / 0.6707 & 0.6582 / 0.6841 \\
+%% appendix: JF17K per seed
+1 & 0.3789 / 0.5831 & 0.3802 / 0.5768 & 0.3768 / 0.5752 & 0.3762 / 0.5708 & 0.3737 / 0.5675 \\
+2 & 0.3789 / 0.5764 & 0.3759 / 0.5748 & 0.3813 / 0.5760 & 0.3760 / 0.5712 & 0.3782 / 0.5746 \\
+3 & 0.3809 / 0.5838 & 0.3810 / 0.5733 & 0.3777 / 0.5762 & 0.3778 / 0.5749 & 0.3732 / 0.5744 \\
+4 & 0.3802 / 0.5820 & 0.3780 / 0.5724 & 0.3803 / 0.5816 & 0.3782 / 0.5743 & 0.3736 / 0.5712 \\
+5 & 0.3809 / 0.5861 & 0.3774 / 0.5753 & 0.3773 / 0.5783 & 0.3744 / 0.5722 & 0.3739 / 0.5741 \\
 %% inline values
 s2 port delta = 0.0001
 s3 hyper - s2 native = 0.0091
@@ -108,19 +136,17 @@ Study 2 curve (reified - native, seed means): e10 +0.095, e20 +0.065, e30 -0.006
 Study 3 curve (reified - preserve, seed means): e10 -0.001, e20 -0.001, e30 +0.029, e40 -0.000, e50 -0.006, e60 -0.007, e70 -0.006, e80 -0.007, e90 -0.005, e100 -0.005, e110 -0.006, e120 -0.006, e130 -0.006, e140 -0.007, e150 -0.006, e160 -0.006, e170 -0.007, e180 -0.004, e190 -0.007, e200 -0.005
 HAHE curve (seed means): e10 0.5917, e20 0.6664, e30 0.6659, e40 0.6727, e50 0.6753, e60 0.6766, e70 0.6778, e80 0.6770, e90 0.6782, e100 0.6773, e300 0.6772
 Resumed runs: s2.hyper.seed3.resumed_from = 375 (summary.resumed=True)
+JF17K verdicts: K1 StarE no_consistent_order, K2 native_hyper_wins, K3 native_hyper_wins
+JF17K paired p (MRR / Hits@10): K1 0.1897 / 0.0109; K2 0.0819 / 0.0091; K3 0.0039 / 0.0421
+JF17K paired MRR differences at 4 places: K1 -0.0015, K2 -0.0022, K3 -0.0042; Hits@1 wins (other/base/ties): K1 3/2/0, K2 2/3/0, K3 0/5/0
+JF17K mean rank (lower is better): K1 native 592.9 vs reified 579.6, reified lower on 4/5; K2 preserve 575.5 vs reify 690.8, preserve lower on 5/5; K3 preserve vs prune 667.7, preserve lower on 5/5
 hyper vs GLoRE-read HAHE 0.670: 0.0068; vs MAYPL 0.658: 0.0052
 ```
 
-## Numbers in the manuscript that are not from this rerun
+## Derived values
 
-Not rerun on the RTX 5070; the manuscript says they ran earlier on an RTX 3060 Ti (Implementation section).
-
-- Study 2 pilot (one seed, 76 epochs, training graph, validation set): reified 0.434 vs native 0.336, a lead of
-  0.098 MRR; source: docs/stare-input-representation-v1-results.md.
-- Language-model attempt: best arm 0.244 on multi-constraint questions vs 0.400 for a plain list of retrieved
-  entity names; source: docs/hnn-ontology-paper1-draft-en.md.
-
-Derived in the text from the values above, or protocol arithmetic:
+Every run result in the manuscript is in the section above. Derived in the text from those values, or protocol
+arithmetic:
 
 - 0.001: bound on |0.6541 - 0.654| = 0.0001 (port reproduction, Study 2).
 - 0.125: sign-flip p of `v2_combined` completion acc@1 (0.1250 above; won on 4 of 5 seeds).
@@ -132,11 +158,13 @@ Derived in the text from the values above, or protocol arithmetic:
 - 1.7, 1.5, 2.2: 970 / 569, 1,537 / 1,022 and 2,850 / 1,309 MB peak GPU memory.
 - 17.5 million row updates: 401 epochs x about 43,700 queries per epoch at d = 200 (Studies 2 and 3 budget, not a
   measurement; docs/hnn-ontology-paper1-draft-en.md).
+- JF17K data counts (61,400 training and 17,635 test statements, 31.0% with qualifiers, 25,093 entities, 494
+  relations, no test main triple in training or validation): docs/charter-second-dataset-v1.md §8, counted by StarE's
+  loader; 22,763 candidate entities and 35,270 test queries: `run_config.json` of each JF17K run.
 
-Left out of the next section on purpose: 0.098 and 0.400, which the manuscript keeps as the pilot lead and the
-language-model reference line, and 0.003, the reading error of the GLoRE figure, which equals a first-run confidence
-bound only by coincidence.
+Left out of the next section on purpose: 0.003, the reading error of the GLoRE figure, which equals a first-run
+confidence bound only by coincidence.
 
 ## Superseded first-run values
 
-0.0017, 0.0021, 0.0024, 0.0026, 0.0028, 0.0031, 0.0034, 0.0043, 0.0065, 0.0067, 0.0069, 0.0078, 0.0087, 0.0092, 0.0103, 0.0104, 0.0106, 0.0127, 0.0129, 0.0135, 0.016, 0.0168, 0.0170, 0.0171, 0.020, 0.021, 0.0210, 0.027, 0.0305, 0.039, 0.044, 0.046, 0.047, 0.051, 0.054, 0.056, 0.078, 0.080, 0.089, 0.093, 0.100, 0.101, 0.102, 0.109, 0.110, 0.121, 0.127, 0.139, 0.154, 0.160, 0.164, 0.178, 0.181, 0.191, 0.193, 0.194, 0.210, 0.212, 0.233, 0.236, 0.251, 0.262, 0.265, 0.280, 0.282, 0.332, 0.403, 0.421, 0.424, 0.459, 0.469, 0.5809, 0.585, 0.587, 0.5871, 0.5891, 0.5923, 0.5942, 0.6025, 0.605, 0.6152, 0.6458, 0.6485, 0.6487, 0.6496, 0.6504, 0.6510, 0.6519, 0.6525, 0.6539, 0.6542, 0.6553, 0.6556, 0.6559, 0.6561, 0.6566, 0.6568, 0.6578, 0.6588, 0.6589, 0.6604, 0.6648, 0.6649, 0.6651, 0.6655, 0.6657, 0.6672, 0.6706, 0.6719, 0.672, 0.6721, 0.6723, 0.6726, 0.6728, 0.6730, 0.6756, 0.6757, 0.6764, 0.6765, 0.6769, 0.6771, 0.6775, 0.6776, 0.6777, 0.6783, 0.6784, 0.6789, 0.6790, 0.6807, 0.6813, 0.6822, 0.6837, 0.6844, 0.6845, 0.6871, 0.699, 0.723, 0.734, 0.7662, 0.7679, 0.7686, 0.7687, 0.7691, 0.7699, 0.7705, 0.7708, 0.7712, 0.7714, 0.7725, 0.7727, 0.7731, 0.7751, 0.7753, 0.7760, 0.7764, 0.7766, 0.7777, 0.7785, 0.7786, 0.7902, 0.7945, 0.7947, 0.7948, 0.7967, 0.7974, 1.296, 1.31, 1.64, 11.97, 114.3, 14.28, 15.72, 2.15, 2.17, 2.591, 2.63, 2.93, 2.94, 3.02, 3.03, 3.32, 3.67, 3.88, 33.0, 357.3, 36.1, 4.80, 4.86, 411.9, 42.8, 47.2, 5.35, 5.89, 54.6, 6.39, 6.57, 6.74, 6.78, 7.03, 7.43, 8.67
+0.0017, 0.0024, 0.0026, 0.0028, 0.0031, 0.0034, 0.0043, 0.0065, 0.0067, 0.0069, 0.0078, 0.0087, 0.0092, 0.0103, 0.0104, 0.0106, 0.0127, 0.0129, 0.0135, 0.016, 0.0168, 0.0170, 0.0171, 0.020, 0.021, 0.0210, 0.027, 0.0305, 0.039, 0.044, 0.046, 0.047, 0.051, 0.054, 0.056, 0.078, 0.080, 0.089, 0.093, 0.098, 0.100, 0.101, 0.102, 0.109, 0.110, 0.121, 0.127, 0.139, 0.154, 0.160, 0.164, 0.178, 0.181, 0.191, 0.193, 0.194, 0.210, 0.212, 0.233, 0.236, 0.251, 0.262, 0.265, 0.280, 0.282, 0.332, 0.400, 0.403, 0.421, 0.424, 0.459, 0.469, 0.5809, 0.585, 0.587, 0.5871, 0.5891, 0.5923, 0.5942, 0.6025, 0.605, 0.6152, 0.6458, 0.6485, 0.6487, 0.6496, 0.6504, 0.6510, 0.6519, 0.6525, 0.6539, 0.6542, 0.6553, 0.6556, 0.6559, 0.6561, 0.6566, 0.6568, 0.6578, 0.6588, 0.6589, 0.6604, 0.6648, 0.6649, 0.6651, 0.6655, 0.6657, 0.6672, 0.6706, 0.6719, 0.672, 0.6721, 0.6723, 0.6726, 0.6728, 0.6730, 0.6756, 0.6757, 0.6764, 0.6765, 0.6769, 0.6771, 0.6775, 0.6776, 0.6777, 0.6783, 0.6784, 0.6789, 0.6790, 0.6807, 0.6813, 0.6822, 0.6837, 0.6844, 0.6845, 0.6871, 0.699, 0.723, 0.734, 0.7662, 0.7679, 0.7686, 0.7687, 0.7691, 0.7699, 0.7705, 0.7708, 0.7712, 0.7714, 0.7725, 0.7727, 0.7731, 0.7751, 0.7753, 0.7760, 0.7764, 0.7766, 0.7777, 0.7785, 0.7786, 0.7902, 0.7945, 0.7947, 0.7948, 0.7967, 0.7974, 1.296, 1.31, 1.64, 11.97, 114.3, 14.28, 15.72, 2.15, 2.17, 2.591, 2.63, 2.93, 2.94, 3.02, 3.03, 3.32, 3.67, 3.88, 33.0, 357.3, 36.1, 4.80, 4.86, 411.9, 42.8, 47.2, 5.35, 5.89, 54.6, 6.39, 6.57, 6.74, 6.78, 7.03, 7.43, 8.67

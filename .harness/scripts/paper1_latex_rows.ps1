@@ -53,6 +53,27 @@ foreach ($x in @(@("Study 2: \reif\ `$-`$ native", "s2"), @("Study 3: \reif\ `$-
   "\multicolumn{2}{@{}l}{$($x[0])} & \multicolumn{4}{l}{$(M "$t.diff.mrr.mean" 4) [$(M "$t.diff.mrr.lo" 4), $(M "$t.diff.mrr.hi" 4)]; \ $(M "$t.diff.hits_at10.mean" 4) [$(M "$t.diff.hits_at10.lo" 4), $(M "$t.diff.hits_at10.hi" 4)]} \\"
 }
 
+"%% tab:jf17k"
+# Only the RTX 5070 tree has JF17K judgments (charter-second-dataset-v1 §9); skip the rows where they are absent.
+$jk = $N.ContainsKey("jk1.verdict") -and $N.ContainsKey("jk2.verdict") -and $N.ContainsKey("jk3.verdict")
+function Bo($k, $others, $sdk = "") { $s = F $k 4; if ($sdk) { $s = "$s `$\pm`$ $(F $sdk 4)" }; if (@($others | Where-Object { (V $_) -ge (V $k) }).Count -eq 0) { "\textbf{$s}" } else { $s } }   # bold the strict best of a block
+if ($jk) {
+  # K2 and K3 share the preserve arm; its per-seed values must be the same in both judgments.
+  foreach ($s in 1..5) { foreach ($m in "mrr", "hits_at1", "hits_at10") { if ((V "jk2.native_hyper.$m.seed$s") -ne (V "jk3.native_hyper.$m.seed$s")) { throw "jk2 and jk3 disagree on native_hyper $m seed $s" } } }
+  $kw = W "jk1" "mrr"; $kw10 = W "jk1" "hits_at10"; $k2 = W "jk2" "mrr"; $k210 = W "jk2" "hits_at10"; $k3 = W "jk3" "mrr"; $k310 = W "jk3" "hits_at10"
+  "\multirow{2}{*}{Study 2 (StarE)} & native graph & $(Bo 'jk1.hyper.mrr.mean' 'jk1.reified.mrr.mean' 'jk1.hyper.mrr.sd') & $(Bo 'jk1.hyper.hits_at1.mean' 'jk1.reified.hits_at1.mean') & $(Bo 'jk1.hyper.hits_at10.mean' 'jk1.reified.hits_at10.mean') & $($kw[1])/5, $($kw10[1])/5 \\"
+  "& \reif & $(Bo 'jk1.reified.mrr.mean' 'jk1.hyper.mrr.mean' 'jk1.reified.mrr.sd') & $(Bo 'jk1.reified.hits_at1.mean' 'jk1.hyper.hits_at1.mean') & $(Bo 'jk1.reified.hits_at10.mean' 'jk1.hyper.hits_at10.mean') & $($kw[0])/5, $($kw10[0])/5 \\"
+  $ours = @{ h = "jk2.native_hyper"; r = "jk2.native_reified"; p = "jk3.native_prune" }
+  function Ob($who, $m, $sd = $false) { $rest = @($ours.Keys | Where-Object { $_ -ne $who } | ForEach-Object { "$($ours[$_]).$m.mean" }); Bo "$($ours[$who]).$m.mean" $rest $(if ($sd) { "$($ours[$who]).$m.sd" } else { "" }) }
+  "\multirow{3}{*}{Study 3 (ours)} & \hyper & $(Ob 'h' 'mrr' $true) & $(Ob 'h' 'hits_at1') & $(Ob 'h' 'hits_at10') & $($k2[1])/5, $($k210[1])/5 vs \reif; $($k3[1])/5, $($k310[1])/5 vs \prune \\"
+  "& \reif & $(Ob 'r' 'mrr' $true) & $(Ob 'r' 'hits_at1') & $(Ob 'r' 'hits_at10') & $($k2[0])/5, $($k210[0])/5 \\"
+  "& \prune & $(Ob 'p' 'mrr' $true) & $(Ob 'p' 'hits_at1') & $(Ob 'p' 'hits_at10') & $($k3[0])/5, $($k310[0])/5 \\"
+  foreach ($x in @(@("Study 2: \reif\ `$-`$ native", "jk1"), @("Study 3: \reif\ `$-`$ \hyper", "jk2"), @("Study 3: \prune\ `$-`$ \hyper", "jk3"))) {
+    $t = $x[1]
+    "\multicolumn{2}{@{}l}{$($x[0])} & \multicolumn{4}{l}{$(M "$t.diff.mrr.mean" 4) [$(M "$t.diff.mrr.lo" 4), $(M "$t.diff.mrr.hi" 4)]; \ $(M "$t.diff.hits_at10.mean" 4) [$(M "$t.diff.hits_at10.lo" 4), $(M "$t.diff.hits_at10.hi" 4)]} \\"
+  }
+}
+
 "%% tab:position (our rows)"
 "StarE native graph, our run (5 seeds) & $(F 's2.hyper.mrr.mean' 4) & $(F 's2.hyper.hits_at10.mean' 4) & Study 2 \\"
 "StarE reified graph (5 seeds) & $(F 's2.reified.mrr.mean' 4) & $(F 's2.reified.hits_at10.mean' 4) & Study 2 \\"
@@ -84,6 +105,13 @@ foreach ($s in 1..5) {
   "$s & $(F "j3.native_hyper.mrr.seed$s" 4) / $(F "j3.native_hyper.hits_at10.seed$s" 4) & $(F "j3.hahe.mrr.seed$s" 4) / $(F "j3.hahe.hits_at10.seed$s" 4) & $(F "j3.hahe.seed$s.own_rule_mrr" 4) & $(F "s3.native_hyper.seed$s.object_mrr" 4) / $(F "j3.hahe.seed$s.object_mrr" 4) & $(F "s3.native_hyper.seed$s.subject_mrr" 4) / $(F "j3.hahe.seed$s.subject_mrr" 4) \\"
 }
 
+"%% appendix: JF17K per seed"
+if ($jk) {
+  foreach ($s in 1..5) {
+    "$s & $(F "jk1.hyper.mrr.seed$s" 4) / $(F "jk1.hyper.hits_at10.seed$s" 4) & $(F "jk1.reified.mrr.seed$s" 4) / $(F "jk1.reified.hits_at10.seed$s" 4) & $(F "jk2.native_hyper.mrr.seed$s" 4) / $(F "jk2.native_hyper.hits_at10.seed$s" 4) & $(F "jk2.native_reified.mrr.seed$s" 4) / $(F "jk2.native_reified.hits_at10.seed$s" 4) & $(F "jk3.native_prune.mrr.seed$s" 4) / $(F "jk3.native_prune.hits_at10.seed$s" 4) \\"
+  }
+}
+
 "%% inline values"
 "s2 port delta = $([Math]::Abs((V 's2.hyper.mrr.mean') - 0.654).ToString('F4', $inv))"
 "s3 hyper - s2 native = $(((V 's3r.native_hyper.mrr.mean') - (V 's2.hyper.mrr.mean')).ToString('F4', $inv))"
@@ -104,4 +132,12 @@ foreach ($s in 1..5) {
 "Study 3 curve (reified - preserve, seed means): " + ((@($N.Keys | Where-Object { $_ -like 'curve.s3.reified_minus_hyper.e*' } | Sort-Object { [int]($_ -replace '.*\.e', '') }) | ForEach-Object { "$($_ -replace '.*\.e', 'e') $(S $_ 3)" }) -join ", ")
 "HAHE curve (seed means): " + ((@($N.Keys | Where-Object { $_ -like 'curve.j3.hahe.e*' } | Sort-Object { [int]($_ -replace '.*\.e', '') }) | ForEach-Object { "$($_ -replace '.*\.e', 'e') $(F $_ 4)" }) -join ", ")
 "Resumed runs: " + ((@($N.Keys | Where-Object { $_ -like '*.resumed_from' } | Sort-Object) | ForEach-Object { "$_ = $($N[$_])" }) -join "; ")
+if ($jk) {
+  "JF17K verdicts: K1 StarE $($N['jk1.verdict']), K2 $($N['jk2.verdict']), K3 $($N['jk3.verdict'])"
+  "JF17K paired p (MRR / Hits@10): K1 $(F 'jk1.diff.mrr.p' 4) / $(F 'jk1.diff.hits_at10.p' 4); K2 $(F 'jk2.diff.mrr.p' 4) / $(F 'jk2.diff.hits_at10.p' 4); K3 $(F 'jk3.diff.mrr.p' 4) / $(F 'jk3.diff.hits_at10.p' 4)"
+  "JF17K paired MRR differences at 4 places: K1 $(S 'jk1.diff.mrr.mean' 4), K2 $(S 'jk2.diff.mrr.mean' 4), K3 $(S 'jk3.diff.mrr.mean' 4); Hits@1 wins (other/base/ties): K1 $($N['jk1.wins.hits_at1']), K2 $($N['jk2.wins.hits_at1']), K3 $($N['jk3.wins.hits_at1'])"
+  # the judge counts the higher value as a win on every metric, so on mean rank "base wins" (index 1) = seeds where the control ranks lower (better)
+  $r1 = W "jk1" "mr"; $r2 = W "jk2" "mr"; $r3 = W "jk3" "mr"
+  "JF17K mean rank (lower is better): K1 native $(F 'jk1.hyper.mr.mean' 1) vs reified $(F 'jk1.reified.mr.mean' 1), reified lower on $($r1[1])/5; K2 preserve $(F 'jk2.native_hyper.mr.mean' 1) vs reify $(F 'jk2.native_reified.mr.mean' 1), preserve lower on $($r2[0])/5; K3 preserve vs prune $(F 'jk3.native_prune.mr.mean' 1), preserve lower on $($r3[0])/5"
+}
 "hyper vs GLoRE-read HAHE 0.670: $((0.670 - (V 's3r.native_hyper.mrr.mean')).ToString('F4', $inv)); vs MAYPL 0.658: $(((V 's3r.native_hyper.mrr.mean') - 0.658).ToString('F4', $inv))"

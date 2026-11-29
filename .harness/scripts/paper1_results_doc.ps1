@@ -4,7 +4,7 @@ param(
   [string]$Out = "docs/paper1-rtx5070-results.md"
 )
 # Writes docs/paper1-rtx5070-results.md, the single source document for every run result in the Paper 1
-# manuscript (revision 4, docs/charter.md 2026-11-27). PowerShell only and read-only on the run trees, so it can run
+# manuscript (revision 4, docs/charter.md 2026-11-27; JF17K added in revision 5, 2026-11-28). PowerShell only and read-only on the run trees, so it can run
 # while a GPU run holds LONG_RUN.lock. Run from the repository root:
 #   pwsh .harness/scripts/paper1_results_doc.ps1
 # The last section lists first-run values that no longer belong in the manuscript;
@@ -23,17 +23,17 @@ $oldRows = & "$here\paper1_latex_rows.ps1" -Tsv "$tmp\old.tsv"
 
 $re = '(?<![\w.])[+-]?\d+\.\d+(?!\w|\.\d)'   # same pattern as check_paper1_manuscript_numbers.py
 function Get-Nums($text) { @([regex]::Matches($text, $re) | ForEach-Object { $_.Value.TrimStart('+', '-') } | Sort-Object -Unique) }
-# First-run values that the manuscript uses on purpose: the pilot lead and the language-model reference line (runs
-# not repeated), and 0.003, the reading error of the GLoRE figure (docs/related-work-hkg-comparison.md), which only
-# coincides with a first-run confidence bound.
-$carried = @("0.098", "0.400", "0.003")
+# A first-run value the manuscript uses on purpose: 0.003, the reading error of the GLoRE figure
+# (docs/related-work-hkg-comparison.md), which only coincides with a first-run confidence bound. Since revision 5 the
+# manuscript has no result that was not rerun (the Study 2 pilot and the language-model attempt were removed).
+$carried = @("0.003")
 $newSet = [System.Collections.Generic.HashSet[string]]::new([string[]](Get-Nums ($newRows -join "`n")))
 $superseded = @(Get-Nums ($oldRows -join "`n") | Where-Object { -not $newSet.Contains($_) -and $carried -notcontains $_ })
 
 $doc = @"
 # Paper 1 results: from-scratch rerun on one RTX 5070 (manuscript source document)
 
-Every run result in ``papers/preserve_vs_reify/preserve_vs_reify.tex`` (revision 4, 2026-11-27) comes from this
+Every run result in ``papers/preserve_vs_reify/preserve_vs_reify.tex`` (revision 5, 2026-11-28) comes from this
 document. The document is generated from the run artifacts by ``.harness/scripts/paper1_results_doc.ps1``; do not edit it
 by hand (docs/charter.md, 2026-11-27).
 
@@ -45,10 +45,22 @@ by hand (docs/charter.md, 2026-11-27).
 - Copied unchanged to ``results/paper1_rtx5070/`` (364 files, 6.9 MB): Study 1 (``hnn_ontology_encoder_v2``), its
   statistics (``hnn_ontology_paper1_stats``, written by ``paper1_statistics.py`` on that machine), the Study 1 probe
   (``hnn_ontology_representation_split``), Study 2 (``stare_input_representation_v1/judged``), Study 3
-  (``stare_native_encoder_v1/judged``), HAHE (``hahe_same_harness_v1/judged``) and JF17K (``second_dataset_v1``, not
-  used by the manuscript).
-- All 11 verdicts equal the verdicts of the first runs on the RTX 3060 Ti. Study 1 ``reified_binary`` values differ
-  across the two GPUs (``hyper`` values do not); the same GPU repeats a run exactly (docs/checkpoints.md, 2026-11-27).
+  (``stare_native_encoder_v1/judged``), HAHE (``hahe_same_harness_v1/judged``) and JF17K
+  (``second_dataset_v1/judged_jf17k``).
+- The 11 verdicts of Studies 1-3 and the HAHE comparison equal the verdicts of the first runs on the RTX 3060 Ti.
+  Study 1 ``reified_binary`` values differ across the two GPUs (``hyper`` values do not); the same GPU repeats a run
+  exactly (docs/checkpoints.md, 2026-11-27).
+- JF17K (docs/charter-second-dataset-v1.md §9, frozen in the event log on 2026-11-05 before any judged run and
+  committed in 07439de3d on 2026-11-10, before this rerun started): 5 arms x seeds 1-5, 401 epochs, cleaned split of
+  StarE b294b9e2, ``--use-test``, two-sided rule, no reproduction check. The run here is the first complete one.
+  Recorded after the run, departures from §9: it ran on the second machine; the pause between optimiser steps was
+  0 ms instead of 150 ms, as in every run of this rerun (the plans of Studies 2 and 3 and HAHE also set 150 ms, a
+  guard against the first machine's power resets; it does not enter the computation); the first machine's run,
+  stopped on 2026-11-10 after 8 of its 25 runs had finished, is not used; the commands came from
+  ``rerun_paper1.py``, not ``run_stare_judged.ps1``. As charter §10 records, before judging the test metrics of one
+  arm (``native_hyper``) and one seed (seed 1) of that stopped run were printed into a log by another experiment that
+  reused that run's checkpoint, and partly read; arms, seeds, budget and rule were not changed. Because K1 is ``no_consistent_order``, §9 confines the
+  claim to WD50K(100) and qualifier-dense data; the result is reported as it is.
 
 ## How this document was made
 
@@ -58,7 +70,8 @@ pwsh .harness/scripts/paper1_results_doc.ps1
 
 It runs ``paper1_numbers_extract.ps1`` and ``paper1_latex_rows.ps1`` on ``$NewRootShown`` and, for the last section only, on
 ``$OldRootShown``. Mapping check: on the stored 3060 Ti outputs the same two scripts reproduce all 51 table rows of the
-2026-11-04 manuscript character for character, so every key points at the number the manuscript used.
+2026-11-04 manuscript character for character, so every key points at the number the manuscript used. The JF17K rows
+(revision 5) have no first-run counterpart; they read the same judgment fields as the Study 2 and 3 rows.
 
 ## Generated table rows and values (RTX 5070)
 
@@ -66,16 +79,10 @@ It runs ``paper1_numbers_extract.ps1`` and ``paper1_latex_rows.ps1`` on ``$NewRo
 $($newRows -join "`n")
 ``````
 
-## Numbers in the manuscript that are not from this rerun
+## Derived values
 
-Not rerun on the RTX 5070; the manuscript says they ran earlier on an RTX 3060 Ti (Implementation section).
-
-- Study 2 pilot (one seed, 76 epochs, training graph, validation set): reified 0.434 vs native 0.336, a lead of
-  0.098 MRR; source: docs/stare-input-representation-v1-results.md.
-- Language-model attempt: best arm 0.244 on multi-constraint questions vs 0.400 for a plain list of retrieved
-  entity names; source: docs/hnn-ontology-paper1-draft-en.md.
-
-Derived in the text from the values above, or protocol arithmetic:
+Every run result in the manuscript is in the section above. Derived in the text from those values, or protocol
+arithmetic:
 
 - 0.001: bound on |0.6541 - 0.654| = 0.0001 (port reproduction, Study 2).
 - 0.125: sign-flip p of ``v2_combined`` completion acc@1 (0.1250 above; won on 4 of 5 seeds).
@@ -87,10 +94,12 @@ Derived in the text from the values above, or protocol arithmetic:
 - 1.7, 1.5, 2.2: 970 / 569, 1,537 / 1,022 and 2,850 / 1,309 MB peak GPU memory.
 - 17.5 million row updates: 401 epochs x about 43,700 queries per epoch at d = 200 (Studies 2 and 3 budget, not a
   measurement; docs/hnn-ontology-paper1-draft-en.md).
+- JF17K data counts (61,400 training and 17,635 test statements, 31.0% with qualifiers, 25,093 entities, 494
+  relations, no test main triple in training or validation): docs/charter-second-dataset-v1.md §8, counted by StarE's
+  loader; 22,763 candidate entities and 35,270 test queries: ``run_config.json`` of each JF17K run.
 
-Left out of the next section on purpose: 0.098 and 0.400, which the manuscript keeps as the pilot lead and the
-language-model reference line, and 0.003, the reading error of the GLoRE figure, which equals a first-run confidence
-bound only by coincidence.
+Left out of the next section on purpose: 0.003, the reading error of the GLoRE figure, which equals a first-run
+confidence bound only by coincidence.
 
 ## Superseded first-run values
 

@@ -14,27 +14,31 @@ verified.
 ## Results at a glance
 
 Every number below comes from one from-scratch rerun of all experiments on an RTX 5070, stored in
-`results/paper1_rtx5070/`. So does every run result in the manuscript except the Study 2 pilot and the
-language-model attempt (see [Two sets of runs](#two-sets-of-runs)).
+`results/paper1_rtx5070/`. So does every run result in the manuscript (revision 5, 2026-11-28; see
+[Two sets of runs](#two-sets-of-runs)).
 
 | Study | Comparison | Result (mean of seeds 1–5) | Seeds won |
 |---|---|---|---|
 | 1 | One role-aware hypergraph encoder, hyperedge (`preserve`) vs. reified graph, seven conditions (synthetic world and WD50K(100)) | `preserve` ahead in every condition, e.g. baseline recall@5 / acc@1 0.863 / 0.502 vs. 0.677 / 0.442 | 5/5 on both metrics in the six judged conditions; the condition pre-specified as report-only (A+B+C) 5/5 and 4/5 |
 | 2 | Unmodified StarE code, native graph vs. reified graph, WD50K(100), StarE protocol, 401 epochs | test MRR 0.6541 vs. 0.6468; Hits@10 0.7768 vs. 0.7711 | 5/5, 5/5 |
 | 3 | Our encoder inside the StarE pipeline: `preserve` vs. `reify` vs. `prune` (qualifiers removed from the encoder) | test MRR 0.6632 vs. 0.6555 vs. 0.6522 | 5/5 against each control |
+| 2 and 3 on JF17K | The same arms on JF17K (cleaned split; 31.0% of statements carry qualifiers) | StarE: native 0.3800 vs. reified 0.3785, no consistent order; our encoder: `preserve` 0.3787 vs. `reify` 0.3765 vs. `prune` 0.3745 (test MRR) | StarE: native ahead on MRR 3/5, Hits@10 5/5; ours: 4/5 and 5/5 against `reify`, 5/5 and 5/5 against `prune` |
 | Position | HAHE's public code on the identical pipeline vs. our encoder (`preserve`) | test MRR 0.6772 vs. 0.6632; Hits@10 0.7939 vs. 0.7781 | HAHE 5/5 |
 
 The last row compares models, not representations: our encoder is a vehicle for a controlled comparison, not a
 competitive model.
 
-A second dataset (JF17K, leakage-cleaned split) was planned for a revision with the same five StarE-pipeline arms
-and the same rule (`docs/charter-second-dataset-v1.md` §9). The RTX 5070 rerun ran it as well: its runs and
+The JF17K row repeats Studies 2 and 3 on a second dataset under a plan fixed before the runs
+(`docs/charter-second-dataset-v1.md` §9): the same five StarE-pipeline arms and the same rule. Its runs and
 judgments are in `results/paper1_rtx5070/second_dataset_v1/`, and `results/paper1_rtx5070/report.md` lists the
-verdicts. §9 says the result goes into the paper whichever way it comes out; the manuscript (revision 4) does not
-include it. The run departs from §9 in three ways, recorded after it finished:
+verdicts. §9 also fixed that the claim would extend to two datasets only if all three JF17K comparisons repeated
+the WD50K(100) direction. StarE's comparison has no consistent order, so the manuscript (revision 5) reports the
+result as it is and confines its claim on real data to WD50K(100). The run departs from §9 in four ways, recorded
+after it finished:
 - it ran on the second machine;
 - the GPU idle after each step was 0 ms instead of 150 ms;
-- the eight JF17K runs the first machine had finished are not used.
+- the eight JF17K runs the first machine had finished are not used;
+- the commands came from `rerun_paper1.py`, not from `run_stare_judged.ps1`.
 
 §10 of the plan records that, on the first machine, test metrics of one arm and one seed of that earlier, stopped
 JF17K run were seen before any judgment. The plan was not changed afterwards.
@@ -52,7 +56,7 @@ Paths are the ones of the research repository the runs came from, so every scrip
 | `.harness/scripts/` | Fetching, the run drivers, the judge, the claim and number checks, statistics, the PowerShell scripts that generate the manuscript's numbers, figures, manuscript build |
 | `tests/` | Contract tests (82) for the encoder, the StarE and HAHE bridges, the judge and the rerun driver |
 | `results/paper1_rtx5070/` | The runs the manuscript reports, all rerun on an RTX 5070: per-epoch metrics, per-run summaries and configurations, judgment files, statistics, the driver's log and `report.md`; same layout as `outputs/` |
-| `outputs/` | The first runs on an RTX 3060 Ti (same kinds of artifacts), including the Study 2 pilot; the manuscript's figures (`hnn_ontology_figures_rtx5070/`) and the first runs' figures (`hnn_ontology_figures/`) |
+| `outputs/` | The first runs on an RTX 3060 Ti (same kinds of artifacts), including the Study 2 pilot, which the manuscript no longer reports; the manuscript's figures (`hnn_ontology_figures_rtx5070/`) and the first runs' figures (`hnn_ontology_figures/`) |
 | `docs/` | Plans ("charters") and result reports for each study, in Korean; `paper1-rtx5070-results.md` (English) holds every run number of the manuscript, generated from `results/paper1_rtx5070/` |
 | `papers/preserve_vs_reify/` | Manuscript source, bibliography and built PDF |
 
@@ -64,7 +68,8 @@ Not included: model checkpoints and per-run logs, the StarE and HAHE code (fetch
 The runs were first made on an RTX 3060 Ti (8 GB) and are stored in `outputs/`. Every experiment was then rerun
 from a fresh clone of this repository on an RTX 5070 (12 GB, driver 610.88) by `.harness/scripts/rerun_paper1.py`,
 from 2026-11-13 to 2026-11-24 (branch `rerun-results`, commit 12fe14c). That rerun is copied unchanged to
-`results/paper1_rtx5070/`, and the manuscript (revision 4, 2026-11-27) reports only it.
+`results/paper1_rtx5070/`, and the manuscript reports only it (revision 4, 2026-11-27; JF17K added in revision 5,
+2026-11-28).
 
 - All 11 verdicts are the same on both GPUs: the seven Study 1 conditions (counting the report-only one), Study 2, the two Study 3 comparisons
   and the HAHE comparison.
@@ -74,8 +79,9 @@ from 2026-11-13 to 2026-11-24 (branch `rerun-results`, commit 12fe14c). That rer
   condition D, both arms changed only beyond the fourth decimal. As a result, the report-only A+B+C condition won completion on 4 of 5 seeds instead of 5, and
   10 of the 14 seed-paired tests are significant after Holm correction instead of 14. On one GPU, a Study 1 run
   repeats bit-identically.
-- Not rerun: Study 2's 76-epoch pilot (`outputs/stare_input_representation_v1/{hyper,reified}/seed_0`) and the
-  language-model attempt mentioned in the Discussion. The manuscript says that these ran on the first machine.
+- Not rerun: Study 2's 76-epoch pilot (`outputs/stare_input_representation_v1/{hyper,reified}/seed_0`) and a
+  language-model attempt. Revision 4 reported them as first-machine runs; revision 5 removed both.
+- JF17K has no first-run verdict: the first machine's run was stopped after 8 of its 25 runs.
 - The result reports in `docs/` (Korean) were written from the first runs. The manuscript's numbers are in
   `docs/paper1-rtx5070-results.md`, which `.harness/scripts/paper1_results_doc.ps1` writes from
   `results/paper1_rtx5070/`. Its last section lists the first-run values that must not appear in the manuscript.
@@ -151,8 +157,8 @@ runs' verdicts.
 | Recomputed files | Every judgment and summary file identical except the `root` (and `other_root`) path; the statistics files identical |
 | `verify_paper1_claims.py` | 44 claims across 7 conditions match |
 | `paper1_statistics.py` | 10/14 pairs significant after Holm correction, as in the paper |
-| `paper1_results_doc.ps1` | Writes `docs/paper1-rtx5070-results.md` identical to the stored copy (79 generated lines, 201 first-run values listed) |
-| `check_paper1_manuscript_numbers.py` | 281 of 281 decimal numbers found in the sources, none of them a first-run value |
+| `paper1_results_doc.ps1` | Writes `docs/paper1-rtx5070-results.md` identical to the stored copy (98 generated lines, 202 first-run values listed) |
+| `check_paper1_manuscript_numbers.py` | 353 of 353 decimal numbers found in the sources, none of them a first-run value |
 
 ### What we got on the first runs (2026-11-03, Windows 11, RTX 3060 Ti 8 GB)
 
@@ -302,7 +308,7 @@ uv run --frozen python -m src.ontology.hahe_bridge.runner  --arm hahe  --seed <k
 | 2 | `stare_input_representation_v1` | `hyper` (StarE's native graph), `reified` | 401 |
 | 3 | `stare_native_encoder_v1` | `native_hyper` (`preserve`), `native_reified` (`reify`), `native_prune` (`prune`) | 401 |
 | HAHE | `hahe_same_harness_v1` | `hahe` | 300 |
-| JF17K (not in the manuscript) | `second_dataset_v1` (`judged_jf17k` instead of `judged`), add `--dataset jf17k` | `hyper`, `reified`, `native_hyper`, `native_reified`, `native_prune` | 401 |
+| JF17K | `second_dataset_v1` (`judged_jf17k` instead of `judged`), add `--dataset jf17k` | `hyper`, `reified`, `native_hyper`, `native_reified`, `native_prune` | 401 |
 
 On Windows, the driver runs all seeds of a study in sequence, skips finished runs and resumes partial ones after
 a reset:
@@ -314,7 +320,8 @@ powershell -File .harness/scripts/run_stare_judged.ps1 -Detach -Module src.ontol
 powershell -File .harness/scripts/run_stare_judged.ps1 -Detach -Dataset jf17k -Arms hyper,reified,native_hyper,native_reified,native_prune -OutRoot outputs\second_dataset_v1\judged_jf17k
 ```
 
-JF17K is judged with `--no-reproduction`, because StarE published no number for the cleaned split:
+JF17K is judged with `--no-reproduction`, because no published number for the cleaned split could be confirmed
+(plan §9):
 `judge_stare_input_representation.py --root outputs/second_dataset_v1/judged_jf17k --no-reproduction`, then the same
 with `--base native_hyper --other native_reified` and with `--base native_hyper --other native_prune`. For the
 stored RTX 5070 runs, use `--root results/paper1_rtx5070/second_dataset_v1/judged_jf17k`.
@@ -322,8 +329,9 @@ stored RTX 5070 runs, use `--root results/paper1_rtx5070/second_dataset_v1/judge
 The driver waits until the GPU power limit is at most 160 W (`-MaxPowerW`) and stops if the SM clock exceeds
 1,450 MHz (`-MaxClockMHz`); these guards are for our machine and can be turned off with `-SkipGpuGuard`.
 
-Study 2's 76-epoch pilot (one seed, validation set) is stored in `outputs/stare_input_representation_v1/{hyper,reified}/seed_0`;
-its budget rule is in `docs/charter-stare-input-representation-v1.md` §5-b.
+Study 2's 76-epoch pilot (one seed, validation set; first machine only, not in the manuscript since revision 5) is
+stored in `outputs/stare_input_representation_v1/{hyper,reified}/seed_0`; its budget rule is in
+`docs/charter-stare-input-representation-v1.md` §5-b.
 
 ### Figures and manuscript
 
@@ -331,11 +339,11 @@ The manuscript's figures are drawn from `results/paper1_rtx5070/` into `outputs/
 
 ```bash
 uv run --frozen python .harness/scripts/make_paper1_figures.py --root results/paper1_rtx5070 --out outputs/hnn_ontology_figures_rtx5070       # Figures 1, 2 and 4
-uv run --frozen python .harness/scripts/make_paper1_curve_figure.py --root results/paper1_rtx5070 --out outputs/hnn_ontology_figures_rtx5070  # Figure 3 (learning curves)
+uv run --frozen python .harness/scripts/make_paper1_curve_figure.py --root results/paper1_rtx5070 --out outputs/hnn_ontology_figures_rtx5070 --no-pilot-marker  # Figure 3 (learning curves)
 ```
 
 Without `--root` and `--out`, both scripts redraw the first runs' figures from `outputs/` into
-`outputs/hnn_ontology_figures/`. Figure 4 reads the Study 1 diagnostic stored in
+`outputs/hnn_ontology_figures/` (the curve figure then marks the pilot budget, as the first runs' figure did). Figure 4 reads the Study 1 diagnostic stored in
 `results/paper1_rtx5070/hnn_ontology_representation_split/`. `probe_representation_split.py` trains it again
 (3 arms × 3 seeds; it uses a GPU if one is available). Without `--out` it writes to `outputs/hnn_ontology_representation_split/`.
 
@@ -353,6 +361,7 @@ the artifacts. They are in Korean.
 | 2 | `docs/charter-stare-input-representation-v1.md` | `docs/stare-input-representation-v1-results.md` |
 | 3 | `docs/charter-stare-native-encoder-v1.md` | `docs/stare-native-encoder-v1-results.md` |
 | HAHE | `docs/charter-hahe-same-harness-v1.md` | `docs/hahe-same-harness-v1-results.md` |
+| JF17K | `docs/charter-second-dataset-v1.md` (§8 data counts, §9 plan, §10 an observation before judging) | `docs/paper1-rtx5070-results.md` (no separate report) |
 | Literature | — | `docs/related-work-hkg-comparison.md` |
 
 The plans were written in a separate research repository; this repository is a copy, so its own history starts

@@ -132,3 +132,4 @@ JF17K 원본(누수판)은 Phase 0 후보에서 뺀다. 같은 크기라 비용�
 - 이 관측으로 바뀐 것은 없다. §9의 arm, seed, 예산, 판정 규칙은 2026-11-05에 동결된 그대로이고, 이 관측 뒤에 바꾸지 않는다.
 - 이 실행의 결과 문서에는 이 절을 인용해 위 사실을 그대로 적는다.
 - 경위와 재발 방지: `docs/rca-ontology-v11-metric-print.md`.
+- 정정 (2026-11-28): 위 첫 항목은 끝난 실행을 6개로 적었지만 실제로는 8개다. seed 1은 다섯 arm이 모두 끝났고, seed 2는 `hyper`, `reified`, `native_hyper`가 끝났다(각 `summary.json`의 `epochs_done` 401). `native_reified` seed 2는 진행 중에 중지됐다(`driver.log`, 2026-11-10 00:26). 지표는 읽지 않았다.

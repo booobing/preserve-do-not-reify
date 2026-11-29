@@ -10,8 +10,9 @@ band, with a zero line; the converged gaps (about 0.01 MRR) are invisible at ful
 zooms into epochs 200-401. Colours follow paper1_fig1/fig2 (preserve blue, reified orange) plus
 green for the qualifier-free control; line styles differ too, so identity never depends on colour.
 
-Manuscript figure (revision 4 reports the RTX 5070 rerun):
-    uv run --frozen python .harness/scripts/make_paper1_curve_figure.py --root results/paper1_rtx5070 --out outputs/hnn_ontology_figures_rtx5070
+Manuscript figure (revision 4 reports the RTX 5070 rerun; since revision 5 it has no pilot marker, because the
+76-epoch pilot ran only on the first machine):
+    uv run --frozen python .harness/scripts/make_paper1_curve_figure.py --root results/paper1_rtx5070 --out outputs/hnn_ontology_figures_rtx5070 --no-pilot-marker
 Defaults (--root outputs, --out outputs/hnn_ontology_figures) redraw the first-run (RTX 3060 Ti) figure:
     uv run --frozen python .harness/scripts/make_paper1_curve_figure.py
 """
@@ -87,7 +88,11 @@ def main(argv: list[str] | None = None) -> None:
                         help="tree with stare_input_representation_v1/judged and stare_native_encoder_v1/judged "
                              "(default: the stored runs in outputs/)")
     parser.add_argument("--out", default=str(OUT), help="figure folder")
+    parser.add_argument("--no-pilot-marker", action="store_true",
+                        help="leave out the dotted line at the Study 2 pilot budget (manuscript revision 5)")
     args = parser.parse_args(argv)
+    if args.no_pilot_marker:
+        STUDIES[0]["pilot_epoch"] = None
     root = Path(args.root)
     STUDIES[0]["root"] = root / "stare_input_representation_v1" / "judged"
     STUDIES[1]["root"] = root / "stare_native_encoder_v1" / "judged"

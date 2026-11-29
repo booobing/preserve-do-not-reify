@@ -51,10 +51,16 @@ $judg = @(
   @{ tag = "s2"; file = "stare_input_representation_v1\judged\judgment.json" },
   @{ tag = "s3r"; file = "stare_native_encoder_v1\judged\judgment_native_reified_vs_native_hyper.json" },
   @{ tag = "s3p"; file = "stare_native_encoder_v1\judged\judgment_native_prune_vs_native_hyper.json" },
-  @{ tag = "j3"; file = "hahe_same_harness_v1\judged\judgment_hahe_vs_native_hyper.json" }
+  @{ tag = "j3"; file = "hahe_same_harness_v1\judged\judgment_hahe_vs_native_hyper.json" },
+  # JF17K (charter-second-dataset-v1 §9): K1 StarE, K2 and K3 our encoder. Only the RTX 5070 tree has the judgments;
+  # the first machine's run was stopped before judging, so these are skipped where the files are absent.
+  @{ tag = "jk1"; file = "second_dataset_v1\judged_jf17k\judgment.json"; optional = $true },
+  @{ tag = "jk2"; file = "second_dataset_v1\judged_jf17k\judgment_native_reified_vs_native_hyper.json"; optional = $true },
+  @{ tag = "jk3"; file = "second_dataset_v1\judged_jf17k\judgment_native_prune_vs_native_hyper.json"; optional = $true }
 )
 $metrics = "mrr","hits_at 1","hits_at 3","hits_at 10","mr"
 foreach ($x in $judg) {
+  if ($x.optional -and -not (Test-Path (Join-Path $Root $x.file))) { continue }
   $j = J (Join-Path $Root $x.file); $t = $x.tag; $b = $j.arms.base; $o = $j.arms.other
   if (-not $b) { $wk = @($j.PSObject.Properties.Name | Where-Object { $_ -like "wins_*_ties" })[0]; $parts = $wk.Split("_"); $o = $parts[1]; $b = $parts[2] }  # older judgments have no "arms"
   Emit "$t.verdict" $j.verdict; Emit "$t.base" $b; Emit "$t.other" $o
