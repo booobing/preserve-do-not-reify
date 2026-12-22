@@ -1,7 +1,7 @@
 # Preserve, Do Not Reify
 
 Code, run artifacts, plans and checks for the manuscript
-**"Preserve, Do Not Reify: Controlled Evidence for Keeping N-ary Facts Whole in Knowledge Graph Completion"**
+**"Same Model, Different Graph: Keeping N-ary Facts Whole versus Reifying Them in Knowledge Graph Completion"**
 ([`papers/preserve_vs_reify/preserve_vs_reify.pdf`](papers/preserve_vs_reify/preserve_vs_reify.pdf)).
 
 The paper holds a link-prediction model fixed and changes only how an n-ary fact enters it: whole (a hyperedge,

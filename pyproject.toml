@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "preserve-do-not-reify"
 version = "1.0.0"
-description = "Reproduction code, run artifacts and checks for 'Preserve, Do Not Reify: Controlled Evidence for Keeping N-ary Facts Whole in Knowledge Graph Completion'."
+description = "Reproduction code, run artifacts and checks for 'Same Model, Different Graph: Keeping N-ary Facts Whole versus Reifying Them in Knowledge Graph Completion'."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.13,<3.14"
