@@ -125,7 +125,7 @@ JF17K \citep{wen2016mtransh} enters through the cleaned split distributed with S
 
 \subsection{Three studies}
 
-Table~\ref{tab:design} summarises the design. Studies~2 and~3 follow StarE's standard protocol exactly, on WD50K(100) and again on JF17K with the same arms, code, hyperparameters and budget: the subject or object of each test statement is masked (both directions are evaluated), candidates are all entities except those that appear only as qualifier values, ranking is filtered \citep{bordes2013transe}, the graph contains train and validation statements, and training runs StarE's default budget (401 epochs, batch 128, Adam with learning rate $10^{-4}$, label smoothing 0.1). Study~1 uses its own protocol, described in Section~\ref{sec:position}.
+Table~\ref{tab:design} summarises the design. Studies~2 and~3 follow StarE's standard protocol exactly, on WD50K(100) and again on JF17K with the same arms, code, hyperparameters and budget: the subject or object of each test statement is masked (both directions are evaluated), candidates are all entities except those that appear only as qualifier values, ranking is filtered \citep{bordes2013transe}, the graph contains train and validation statements, and training runs StarE's default budget (401 epochs, batch 128, Adam with learning rate $10^{-4}$, label smoothing 0.1). Study~1 uses its own protocol. Any role of a fact may be masked; the candidates are the entities of the masked role's type on the synthetic world and all 18,025 entities on WD50K(100). Its rankings are unfiltered: other correct answers stay among the candidates, for both arms alike, and ties count against the target. For WD50K(100) this departs from the plan, which specified filtered ranking. Section~\ref{sec:position} explains why its values are not comparable with those of Studies~2 and~3.
 
 \begin{table}[t]
 \centering
@@ -140,7 +140,7 @@ Encoder & role-aware hypergraph encoder ($d=64$, 2 layers) & StarE, unmodified f
 Decoder & completion query $\cdot$ node embeddings & StarE Transformer & StarE Transformer \\
 Arms & \hyper\ vs.\ \reif & native graph vs.\ \reif & \hyper\ vs.\ \reif; \hyper\ vs.\ \prune \\
 Data & synthetic world; WD50K(100) & WD50K(100); JF17K & WD50K(100); JF17K \\
-Protocol & own (any role masked, all entities, filtered; WD50K: 2,000 sampled test facts) & StarE standard (subject/object, filtered, full test set) & StarE standard \\
+Protocol & own (any role masked, unfiltered; candidates of the masked role's type on the synthetic world, all 18,025 entities on WD50K; WD50K: 2,000 sampled test facts) & StarE standard (subject/object, filtered, full test set) & StarE standard \\
 Budget & 1,500 steps, batch 32 & 401 epochs & 401 epochs \\
 Judged metrics & recall@5 and acc@1 (synthetic); MRR and Hits@10 (WD50K) & test MRR and Hits@10 at epoch 401 & test MRR and Hits@10 at epoch 401 \\
 \bottomrule
@@ -308,7 +308,7 @@ Table~\ref{tab:jf17k} gives the results. With our encoder, \hyper\ beat \reif\ o
 \subsection{Position among published models}
 \label{sec:position}
 
-Table~\ref{tab:position} places Studies~2 and~3 among published results on WD50K(100) under the same protocol. Our encoder sits at the level of StarE; its 0.0091 margin over StarE is not a judged comparison and comes with 4.9\% more parameters, so we do not claim it. HAHE and MAYPL did not report WD50K(100); the GLoRE authors re-ran both, and their Figure~5 places HAHE at about 0.670 and MAYPL at about 0.658---on either side of our encoder---and GLoRE at about 0.824, far above all of them \citep{ji2026glore}. Gaps of 0.005 to 0.007 are too small to order models whose protocols may differ, which is why we ran HAHE on our pipeline. Study~1's WD50K number (0.147) does not belong in this table: it masks any role including qualifier values, ranks all 18,025 entities of its loader, trains for 1,500 steps of 32 facts at $d=64$ rather than about 17.5 million row updates at $d=200$, and scores a 2,000-fact sample.
+Table~\ref{tab:position} places Studies~2 and~3 among published results on WD50K(100) under the same protocol. Our encoder sits at the level of StarE; its 0.0091 margin over StarE is not a judged comparison and comes with 4.9\% more parameters, so we do not claim it. HAHE and MAYPL did not report WD50K(100); the GLoRE authors re-ran both, and their Figure~5 places HAHE at about 0.670 and MAYPL at about 0.658---on either side of our encoder---and GLoRE at about 0.824, far above all of them \citep{ji2026glore}. Gaps of 0.005 to 0.007 are too small to order models whose protocols may differ, which is why we ran HAHE on our pipeline. Study~1's WD50K number (0.147) does not belong in this table: it masks any role including qualifier values, ranks all 18,025 entities of its loader without filtering, trains for 1,500 steps of 32 facts at $d=64$ rather than about 17.5 million row updates at $d=200$, and scores a 2,000-fact sample.
 
 \begin{table}[t]
 \centering

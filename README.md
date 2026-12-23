@@ -43,6 +43,14 @@ after it finished:
 §10 of the plan records that, on the first machine, test metrics of one arm and one seed of that earlier, stopped
 JF17K run were seen before any judgment. The plan was not changed afterwards.
 
+**Correction, 2026-12-23.** Until this date the manuscript, `docs/hnn-ontology-encoder-v2-results.md` and
+`docs/hnn-ontology-paper1-draft-en.md` said that Study 1 used filtered ranking, and the manuscript said that it ranked
+all entities. The code (`completion_metrics` in `src/ontology/evaluate.py`) does not remove other correct answers, and
+on the synthetic world the candidates are the entities of the masked role's type. For WD50K(100) this departs from the
+plan (`docs/charter-hnn-ontology-encoder-v2.md`, V2-D), which specified filtered ranking. Both arms are ranked in the
+same way; no number or verdict changed, and no filtered values were computed. Studies 2 and 3 use StarE's filtered
+ranking, as stated.
+
 ## Repository layout
 
 Paths are the ones of the research repository the runs came from, so every script runs unchanged.

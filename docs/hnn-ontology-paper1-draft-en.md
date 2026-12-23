@@ -70,10 +70,10 @@ list of the retrieved entity names.
 - **Transductive / inductive.** Transductive: the evaluated fact's structure is in the training
   graph. Inductive: it is removed from training. Real ontologies keep receiving new facts, so the
   inductive setting is closer to practice (control A).
-- **Pessimistic ties / filtered ranking.** Ties are broken against the gold answer, and other
-  correct answers already known are removed from the candidate list so that a correct prediction is
-  not counted as an error — the standard filtered setting [Bordes et al. 2013]. Both push the
-  verdict toward strictness.
+- **Pessimistic ties, unfiltered ranking.** Ties are broken against the gold answer. Other correct
+  answers stay among the candidates, for both arms alike; this is not the filtered setting of
+  Bordes et al. [2013]. (Corrected 2026-12-23: this draft first said the ranking was filtered. For
+  WD50K(100) the plan specified filtered ranking, so the run departs from it.)
 
 ---
 
